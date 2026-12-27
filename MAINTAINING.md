@@ -14,6 +14,18 @@
 
 源码怎么跑起来见 [src/README.md](src/README.md)。玩家给了存盘码的，在游戏的存档页导入就能回到他卡住的地方。改之前和改之后各看一次画面。
 
+## 改的时候怎么测
+
+改的过程中只跑相关的那一套，不用每次全跑；发版前 `release.sh` 会完整跑一遍，那一遍不能省。在 `src/` 下：
+
+- 每次都跑：`npm run lint`（几秒）
+- 战斗：`python3 tools/test/battle.py`
+- 剧情、对话、收集：`python3 tools/test/story.py`
+- 存档、标题页、菜单、按键、加载：`python3 tools/test/system.py`
+- 迷宫、小游戏：`python3 tools/test/puzzle.py`
+
+`system.py`、`story.py` 后面加段名可以只跑其中一段，段名写在文件开头。发版时某一套没过，先单独跑那一套，修到过了再重新发版。
+
 ## 发版
 
 只改 `src/`，根目录的 `g/`、`css/`、`index.html`、`sw.js` 等是打包出来的，不要手改。
