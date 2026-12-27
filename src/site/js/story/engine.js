@@ -1,6 +1,6 @@
 // 剧本解释器。不碰 DOM / three，全部通过 host（main.js 提供的 game 对象）说话，
 // 所以能在 node 里直接 parse / lint 剧本（见 tools/lint_story.mjs）。
-import { S, addItem, addJiama, join, leave, save } from '../state.js'
+import { S, addItem, addJiama, join, leave, save, collect } from '../state.js'
 
 // ---------- 名字表 ----------
 export const NAMES = {
@@ -135,7 +135,7 @@ C('take', (g, [id, n]) => { addItem(id, -num(n, 1)) })
 C('money', (g, [n]) => { S.money = Math.max(0, S.money + num(n, 0)) })
 C('jiama', (g, [id, n]) => { addJiama(id, num(n, 1)); return g.ui.gotJiama(id) })
 C('equip', (g, [who, id]) => { const E = S.jiama.equipped[charId(who)] ||= [null, null, null]; if (!E.includes(id)) { const i = E.indexOf(null); if (i >= 0) E[i] = id } })
-C('stamp', (g, [id]) => g.collect('stamps', id))
+C('stamp', (g, [id, q]) => { if (q === 'quiet') return void collect('stamps', id); return g.collect('stamps', id) })   // quiet：悄悄收进邮册，不弹卡
 C('cat', (g, [id]) => g.collect('cats', id))
 let joinedAt = -1e9
 C('join', async (g, [c, q]) => { join(charId(c)); g.onParty?.(); if (q !== 'quiet') { await g.ui.joined(charId(c)); joinedAt = performance.now() } })
@@ -150,7 +150,7 @@ C('minigame', (g, [id, ...a]) => g.minigame(id, { args: a }).then(r => { S.flags
 C('map', (g, [id, spawn]) => g.gotoMap(id, spawn, { fromStory: true }))
 C('toast', (g, a, op) => { if (performance.now() - joinedAt < 900 && /加入|同行/.test(op.rest)) return; g.ui.toast(op.rest) })   // 入队卡刚弹过，不重复说
 C('skill', (g, [c, sk]) => { const m = S.party.find(p => p.id === charId(c)); if (m && !m.skills.includes(sk)) m.skills.push(sk); return g.ui.gotSkill(charId(c), sk) })
-C('save', g => { g.autosave(); })
+C('save', (g, [q]) => { if (q !== 'now') return void g.autosave(); g.world?.syncPos?.(); save('auto') })   // now：当场就存，不等这场戏演完（通关：字幕放到一半关掉也算数）
 C('call', (g, [name, ...a]) => {
   const f = g.mapDef?.calls?.[name] || CALLS[name]              // 地图自己的优先
   if (!f) { console.warn('[story] 没有实现的演出 !call', name); return }
@@ -177,7 +177,7 @@ export function createStory(game) {
       S.seen[id] = (S.seen[id] || 0) + 1
       try { await exec(sc) } finally {
         depth--; story.current = outer
-        if (!depth) { story.running = false; mood.clear(); await game.onStoryEnd?.(id) }
+        if (!depth) { story.running = false; story.ending = true; mood.clear(); try { await game.onStoryEnd?.(id) } finally { story.ending = false } }
       }
       return true
     },

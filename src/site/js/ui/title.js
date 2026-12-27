@@ -24,7 +24,7 @@ export function createTitle(root, ui) {
         const slot = latestSlot(), d = slot && peek(slot), b = (cls, t, fn, sub) => h('button.nav' + cls, { onclick: () => { ui.snd('stamp'); fn() } }, h('span', t, sub ? h('small', sub) : null))
         const sub = async page => { const r = await ui.menu.open(page, { only: [page] }); if (r?.act) done(r); ui.hud.hide('title') }
         const menu = h('div.tmenu', d ? b('.pri', '继续', () => done({ act: 'load', slot }), describe(d) + '　' + fmtDate(d.savedAt)) : null, b(d ? '' : '.pri', '开始', () => done({ act: 'new' })), h('div.two', b('', '读取', () => sub('saves')), b('', '设置', () => sub('settings'))), h('div.tcode', { onclick: () => { ui.snd('stamp'); sub('saves') } }, '换了设备？点这里贴存档码'))
-        el.append(menu); futurePost(el)
+        el.append(menu); futurePost(el, done)
         const nav = spatial(el); pop = pushLayer({ name: 'title', key: k => { nav.key(k) } })
         if (document.documentElement.classList.contains('kbd')) nav.focusFirst()
       }
@@ -33,8 +33,12 @@ export function createTitle(root, ui) {
   }
 
   /** 给一年后的信：到日子了就亮出来 */
-  function futurePost(el) {
-    const f = futureLetter() || S.future; if (!f?.text) return
+  function futurePost(el, go) {
+    const f = futureLetter() || S.future
+    if (!f?.text) { // 通关了、还没写过：想写的人自己点进去，阿奶在柜台后面等着
+      const slot = latestSlot(); if (!slot || !peek(slot)?.flags?.c5_done) return
+      const w = h('button.post.nav.write', { onclick: () => { ui.snd('stamp'); go({ act: 'letter', slot }) } }, h('div.ev'), '给一年后的自己写封信'); el.append(w); return
+    }
     const due = Date.now() >= f.openAt, days = Math.ceil((f.openAt - Date.now()) / 864e5)
     const p = h('div.post' + (due ? '.due' : ''), { role: 'button' }, h('div.ev', waxSeal(38, '信')), due ? '有你一封信' : `有一封信在路上，还要走 ${days} 天`)
     p.onclick = async () => { if (!due) return ui.toast(`${fmtDate(f.openAt)} 才能拆。快了，快了`); await ui.readFuture(f) }

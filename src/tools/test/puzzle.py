@@ -301,7 +301,7 @@ def wipe(b, patch=None):
     g.close()
 
 def letter(b, patch=None):
-    g = Game(b, '给一年后', '&map=shop&spawn=future&flags=c5_win,c5_wiped,c1_print&ch=5', patch=patch); g.js('__W.mini()')
+    g = Game(b, '给一年后', '&map=shop&spawn=future&flags=c5_win,c5_wiped,c5_done,c1_print&ch=5', patch=patch); g.js('__W.mini()')
     for how in ('写了', '不写'):
         g.settle(); g.clear(); g.js('__W.keep=1;game.S.future=null'); g.js("void game.startScene('ch5_you')"); mini(g, 'futureletter'); K = g.pg.keyboard
         btn = lambda t: g.btn('.fut button', t); btn('封上'); g.run('0', .4); ok(g.saw('信纸还是白的') and g.js('__W.now'), f'给一年后（{how}）：白纸封不上，有提示')
@@ -310,11 +310,12 @@ def letter(b, patch=None):
             tapkey(g, 'Space', .4); g.run('0', 1); ok(not g.js("!!document.querySelector('.fut .ev.sealed')") and '按住' in g.js("document.querySelector('.fut .hint').textContent"), '给一年后：蜡没滴够就松手，不会封上'); tapkey(g, 'Space', 2.2); g.run('0', .5)
             K.press('Space'); g.run("document.querySelector('.fut .ev.sealed')", 3); g.run('0', 1); K.press('Space'); g.run("document.querySelector('.fut .ev.marked')", 3); g.run('0', 1.2); t = g.js("document.querySelector('.fut .hint').textContent"); K.press('Space'); g.run('!__W.now', 5)
             F = g.js('game.S.future'); D = g.js("JSON.parse(localStorage.getItem('dengfengting.save.auto')).future"); ok(F and F['text'] == '今天吃了米线，风停了。' and F['name'] == '周一' and D == F and 364 < (F['openAt'] - F['date']) / 864e5 < 367 and '寄出了' in t, '给一年后：信、落款、一年后的日子都存进了存档', (F, D, t))
-        else: btn('不写了'); g.run('!__W.now', 5); ok(not g.js('game.S.future') and g.js('__W.res.at(-1)[1].score') == 0, '给一年后：选「不写了」，不存空信', g.js('game.S.future'))
+        else: g.js("localStorage.removeItem('dengfengting.future')"); btn('不写了'); g.run('!__W.now', 5); ok(not g.js('game.S.future') and g.js('__W.res.at(-1)[1].score') == 0, '给一年后：选「不写了」，不存空信', g.js('game.S.future'))
         for _ in range(60):
             if g.js("game.mode==='title'"): break
             K.press('Space'); g.run("game.mode==='title'", 1)
         ok(g.js("game.mode==='title'") and g.f('c5_you'), f'给一年后（{how}）：戏演完回到标题', g.js('[game.mode,game.story.current]')); 
+        if how == '不写': ok(g.run("document.querySelector('.titl .post.write')", 30), '给一年后：没写过的，标题页上留着一封空信，随时能进来写')
         if how == '写了': r = g.reload(); ok(r and g.js('game.S.map') == 'shop' and g.js('!!game.S.future'), '给一年后：再点「继续」回到铺子，信还在', g.js('[game.S.map,game.S.future]')); g.js('__W.mini()'); g.walks('给一年后')
     g.close()
 

@@ -39,7 +39,7 @@ SITES = {
  ('ch3_hut', 'cangshan'): _s('luyiming=npc_luyiming_3'), ('ch3_hut', 'cangshan '): _s('xuewu=bench_xuewu cat_xuebing'), ('ch3_hut', 'oldtown'): _s('ch3_qiuku akun=npc_akun_4'), ('ch3_hut', 'shop'): _s('anai=npc_anai_4'), ('ch4_street', 'oldtown'): _s('skit_nowind'), ('ch4_dapeng', 'oldtown'): _s('skit_dapeng_road dapeng=npc_dapeng_4'),
  ('ch4_dapeng', 'zhoucheng'): _s('sufen=npc_sufen_4'),
  ('ch4_duan', 'shuanglang'): _s('cormorant=npc_zhuren cat_yueliang yucun=bench_yucun look_kaoqin look_yuwang'), ('ch4_boat', 'hotel'): _s('look_wuyin look_manyi look_niaoming look_yijianxiang look_fangka skit_hotel_fish skit_hotel_slippers skit_lamp'), ('ch4_luo', 'shuanglang'): _s('duansanye=npc_duansanye_4'),
- ('ch5_walk1', 'seabed'): _s('haidi=bench_haidi look_jiezhi look_yuqiang look_zixingche2'), ('ch5_wipe', 'oldtown'): _s('akun=npc_akun_5 dapeng=npc_dapeng_5'), ('ch5_wipe', 'shop'): _s('xiaoman=npc_xiaoman_5 anai=npc_anai_5 look_kongwan'),
+ ('ch5_walk1', 'seabed'): _s('haidi=bench_haidi look_jiezhi look_yuqiang look_zixingche2'), ('ch5_sitting', 'office'): _s('xiaolin=npc_xiaolin_5'), ('ch5_wipe', 'oldtown'): _s('akun=npc_akun_5 dapeng=npc_dapeng_5'), ('ch5_wipe', 'shop'): _s('xiaoman=npc_xiaoman_5 anai=npc_anai_5 look_kongwan'),
  ('ch5_wipe', 'zhoucheng'): _s('sufen=npc_sufen_5'), ('ch5_wipe', 'cangshan'): _s('luyiming=npc_luyiming_5'), ('ch5_wipe', 'shuanglang'): _s('duansanye=npc_duansanye_5'), ('ch5_wipe', 'hotel'): _s('luozong=npc_luozong_5 luoquan=bench_luoquan cat_fuzong'),
 }
 SPAWN = {('ch3_hut', 'cangshan '): 'hut_visit'}                                   # 同一张图的另一半：雪线小屋
@@ -47,7 +47,7 @@ SKIT = {'skit_shoes': (4, 3), 'skit_erkuai': (-4, 2.4), 'skit_name': (-14, 4), '
 # 在哪一步的存档里翻箱倒柜
 FIND = {'office': ['ch0_open'], 'shop': ['ch1_tea'], 'oldtown': ['ch1_walk'], 'pier': ['ch1_chase1'], 'zhoucheng': ['ch2_tie'], 'erhai_road': ['ch2_ride'], 'cangshan': ['ch3_hut'], 'cangshan ': ['ch3_hut'], 'shuanglang': ['ch4_duan'], 'hotel': ['ch4_boat'], 'maze_wind': ['ch1_maze_ayun'], 'maze_dye': ['ch2_maze_same'], 'maze_fog': ['ch3_maze_calls']}
 # 迷宫里要站着等才冒出来的闲话、骑车时的闲聊、上面两个没人能触发的：直接演
-DIRECT = {'skit_wrench': ('ch1_maze_ayun', 'maze_wind'), 'skit_badge': ('ch1_maze_ayun', 'maze_wind'), 'skit_blue': ('ch2_maze_same', 'maze_dye'), 'skit_lunch': ('ch2_maze_same', 'maze_dye'), 'skit_fog': ('ch3_maze_calls', 'maze_fog'), 'skit_ayun_phone': ('ch2_ride', 'erhai_road'), 'cats_all': ('ch5_wipe', 'shop'), 'benches_all': ('ch5_wipe', 'shop'),
+DIRECT = {'skit_wrench': ('ch1_maze_ayun', 'maze_wind'), 'skit_badge': ('ch1_maze_ayun', 'maze_wind'), 'skit_blue': ('ch2_maze_same', 'maze_dye'), 'skit_lunch': ('ch2_maze_same', 'maze_dye'), 'skit_fog': ('ch3_maze_calls', 'maze_fog'), 'skit_ayun_phone': ('ch2_ride', 'erhai_road'), 'cats_all': ('ch5_wipe', 'shop'), 'ch5_you': ('ch5_wipe', 'shop'), 'benches_all': ('ch5_wipe', 'shop'),
           'npc_xiaoman_1': ('ch1_shop', 'shop'), 'npc_xiaoman_2': ('ch2_night', 'shop')}
 WALK = r"""async([m,how,sc])=>{const T=__T,g=game,o={goal:[]},S=g.S,look=()=>{if(!S.goal)return;const id=S.goalAt,q=id?T.reach(id):null;o.goal.push([S.goal,S.goalMap,id,!id?S.goalMap===S.map&&'图对':q.has&&(q.ok||'够不着 差'+q.gap)])};
  if(how!=='G'&&S.seen[sc]){o.pre=1;return o}
@@ -73,8 +73,8 @@ def main(g, P):
         if r.get('miss'): break
     first = ev("Object.fromEntries(Object.entries(__T.first).map(([k,v])=>[k,[v.map,v.spawn]]))"); trace = ev("__T.all"); hit = set(trace)
     ok(not bad, f'{len(STEPS)} 步一口气走完，每步都是玩家自己踩到或按到的，演完能动、不黑', bad)
-    mine = [i for i in plan if re.match(r'ch\d_', i)]; no = [i for i in mine if i not in first and i not in ('ch3_early', 'ch3_qiuku')]
-    ok(not no, f'主线 {len(mine)-2} 场全部演到', no)
+    mine = [i for i in plan if re.match(r'ch\d_', i)]; no = [i for i in mine if i not in first and i not in ('ch3_early', 'ch3_qiuku', 'ch5_you')]   # ch5_you 从标题页进，在 DIRECT 里演
+    ok(not no, f'主线 {len(mine)-3} 场全部演到', no)
     ok(ev("game.S.ch")==6 and ev("game.S.flags.c5_done") and ev("game.S.map")=='shop', '走完停在铺子，尾声旗标都在', ev("[game.S.ch,game.S.map]"))
     ok(not alone, '说好入队的人马上就跟着走', alone); ok(not still, '第四章阿云说"我也去"以后，码头上不再站着一个说第一章台词的阿云', still)
     # ---------- 2 目标 ----------
@@ -181,8 +181,8 @@ def main(g, P):
         a = talk('cat_zhouer'); ok(ev("game.S.cats.length")==12 and not a['inv'], '同一只猫再摸不会多算')
         s = now(); go(s, 'zhoucheng'); n0 = ev("(game.S.cloths||[]).length"); r = [talk('zharan') for _ in range(13-n0)]; ok(n0==1 and all(x['ok'] for x in r) and ev("game.S.cloths.length")==12 and ev("new Set(game.S.cloths.map(c=>c.at)).size")==12, '扎染布：剧情里一块，自己再扎到十三块，留最近十二块', [n0, ev("game.S.cloths.length")])
         bk = ev("__T.book()"); print('   图鉴', json.dumps(bk, ensure_ascii=False)); ok(bk.get('猫')==[12, 12, 12] and bk.get('发呆')==[12, 12, 12] and bk.get('邮票')==[17, 17, 17] and bk.get('布')==[12, 12, 12], '打开图鉴：猫 12/12、发呆 12/12、邮票 17/17、布 12/12，格子里真的都有', bk)
-        L = ev("game.S.letters"); want = ['akun', 'sufen', 'luyiming', 'sanye', 'shiluozi', 'zhouyi', 'postcard']; rc = ['akun', 'sufen', 'luyiming', 'shiluozi', 'zhouyi']
-        ok(all(L.get(k, {}).get('read') for k in want) and all(L.get(k, {}).get('receipt') for k in rc) and bk['信']==len(L) and bk['回执']==len(rc), '信件：该读的七封都在邮包里，五张回执都签了', [L.keys(), bk['信'], bk['回执']])
+        L = ev("game.S.letters"); want = ['akun', 'sufen', 'luyiming', 'sanye', 'shiluozi', 'zhouyi']; rc = ['akun', 'sufen', 'luyiming', 'shiluozi', 'zhouyi']
+        ok(all(L.get(k, {}).get('read') for k in want) and all(L.get(k, {}).get('receipt') for k in rc) and bk['信']==len(L) and bk['回执']==len(rc), '信件：该读的六封都在邮包里，五张回执都签了', [L.keys(), bk['信'], bk['回执']])
 
     if part('买卖'):
         # ---------- 7 买卖、吃喝 ----------

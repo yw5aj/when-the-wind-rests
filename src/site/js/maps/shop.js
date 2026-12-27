@@ -128,7 +128,7 @@ const def = {
   on: {
     enter: [
       { scene: 'ch1_shop', if: 'c1_nanmen && !c1_shop' }, { scene: 'ch1_tea', if: 'c1_song && !c1_tea' }, { scene: 'ch2_morning', if: 'c1_done && !c2_morning' }, { scene: 'ch5_tea', if: 'c5_luo && !c5_tea' }, 
-      { do: g => g.gotoMap('oldtown', 'leave'), if: 'c5_feast && !c5_leave', once: false },
+      { scene: 'ch5_ride', if: 'c5_feast && !c5_leave' },   // 老存档停在年夜饭之后的，直接接上骑车送别
     ],
     trigger: { out: { do: g => g.gotoMap('oldtown', 'shop'), once: false }, yard: { scene: 'ch4_xiaoman', if: 'c4_map && !c4_xiaoman' } },
     talk: {

@@ -1,4 +1,4 @@
-# 快进全主线：python3 mainline.py 端口 秒数。fast+autoplay 从标题走到通关后自由走动；战斗直接算赢，循环巷/染布阵/静音楼的谜题用 startScene 跳过。最后停在 shop 且 seen 里有 ch5_you 就是通了
+# 快进全主线：python3 mainline.py 端口 秒数。fast+autoplay 从标题走到通关后自由走动；战斗直接算赢，循环巷/染布阵/静音楼的谜题用 startScene 跳过。最后停在 shop 且 seen 里有 ch5_mail 就是通了
 import sys,time,json,os,re
 from playwright.sync_api import sync_playwright
 PORT=sys.argv[1]; T=float(sys.argv[2]); Q=sys.argv[3] if len(sys.argv)>3 else ''

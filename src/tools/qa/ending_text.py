@@ -1,7 +1,7 @@
 # 从“终章”到回标题：台词 + 转场信号，给冷读的人看。python3 tools/qa/ending_text.py 出文件
 import re,sys,os
 L=open(os.path.dirname(os.path.abspath(__file__))+'/../../site/js/story/scripts/ch5.js').read().split('\n'); out=[]; on=False
-SC='ch5_tea ch5_zhouyi ch5_sitting ch5_week ch5_feast ch5_leave ch5_ride ch5_shenzhen ch5_back ch5_wipe ch5_review ch5_postcard ch5_you'.split()
+SC='ch5_tea ch5_zhouyi ch5_sitting ch5_week ch5_ride ch5_back ch5_wipe ch5_mail data_mail'.split()
 for l in L:
     if l.startswith('@scene'): on=l.split()[1] in SC; continue
     if not on or not l.strip() or l[0] in '#*?': continue

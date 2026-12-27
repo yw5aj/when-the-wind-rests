@@ -2,15 +2,15 @@
 import { h, clamp, wait } from '../dom.js'
 
 /** draw(wiped)=>(ctx,W,H) 由 office.js 给：同一块白板，擦没擦过两张 */
-export default async function wipe(game, { draw, area = [292, 210, 640, 262] }) {
+export default async function wipe(game, { draw, after, area = [292, 210, 640, 262] }) {
   const ui = game.ui; if (ui.opts.fast) return { score: 1 }
   const W = 660, H = 427, D = Math.min(2, devicePixelRatio || 1), mk = () => { const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2; c.getContext('2d').scale(2, 2); return c }
   const base = mk(), top = mk(), bg = base.getContext('2d'), tg = top.getContext('2d'); draw(true)(bg, W, H); draw(false)(tg, W, H)
   // 只有那行字擦得掉：别处的墨写了两年，干透了
   const [x0, y0, x1, y1] = area, keep = mk(), kg = keep.getContext('2d'); kg.beginPath(); kg.rect(x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12); kg.clip(); kg.drawImage(top, 0, 0, W, H)
-  const tall = innerHeight > innerWidth, z = tall ? innerWidth * 1.02 / 400 : Math.min(innerHeight * .92 / H, innerWidth * .82 / W), vw = tall ? innerWidth : W * z, vh = tall ? Math.min(innerHeight * .58, H * z) : H * z, ox = tall ? 258 : 0, oy = tall ? Math.max(0, 236 - vh / z / 2) : 0
+  const tall = innerHeight > innerWidth, z = tall ? innerWidth / 598 : Math.min(innerHeight * .92 / H, innerWidth * .82 / W), vw = tall ? innerWidth : W * z, vh = tall ? Math.min(innerHeight * .58, H * z) : H * z, ox = tall ? 4 : 0, oy = tall ? 0 : 0
   const cv = document.createElement('canvas'); cv.width = vw * D; cv.height = vh * D; cv.style.cssText = `width:${vw}px;height:${vh}px;display:block;touch-action:none;cursor:none;box-shadow:0 14px 50px rgba(0,0,0,.45);border-radius:${tall ? 0 : 6}px`
-  const hint = h('div.hint', { style: { position: 'static', marginTop: '18px', textAlign: 'center', color: '#e9e4d6', letterSpacing: '.12em' } }, '来回擦')
+  const hint = h('div.hint', { style: { position: 'static', marginTop: '18px', textAlign: 'center', color: '#e9e4d6', letterSpacing: '.12em' } }, matchMedia('(hover: none)').matches ? '来回擦' : '来回擦，或者按住空格')
   const el = h('div.mini', { style: { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(16,22,30,.72)', zIndex: 30, opacity: 0, transition: 'opacity .5s' } }, cv, hint)
   const held = {}, pop = ui.layer('mini', { repeat: true, key: k => { held[k] = 1 }, keyup: k => { delete held[k] } }); ui.root.append(el); void el.offsetWidth; el.style.opacity = 1
   const g = cv.getContext('2d'), N = 24, M = 5, cell = new Float32Array(N * M), ink = new Uint8Array(N * M), cur = { x: x1 + 10, y: y1 + 40, on: false, wet: 0 }; let left = 1, last = performance.now(), snd = 0, ph = 0, done = null, rubT = 0
@@ -31,6 +31,11 @@ export default async function wipe(game, { draw, area = [292, 210, 640, 262] }) 
     g.save(); g.translate(cur.x, cur.y); g.rotate(-.2); g.shadowColor = 'rgba(30,40,60,.35)'; g.shadowBlur = 10; g.shadowOffsetY = 5; g.fillStyle = '#fdfcf8'; g.beginPath(); for (let i = 0; i <= 14; i++) { const a = i / 14 * 6.283, r = 25 + 4 * Math.sin(i * 2.7) + 2 * Math.cos(i * 4.1); g.lineTo(Math.cos(a) * r * 1.25, Math.sin(a) * r * .86) } g.fill(); g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(120,130,150,.4)'; g.lineWidth = 1.4; for (const [a, b, c, d] of [[-18, -6, 2, 4], [4, -12, 16, -2], [-8, 10, 12, 8]]) { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 + 3, (b + d) / 2 - 5, c, d); g.stroke() } if (left < .75) { g.fillStyle = `rgba(110,118,132,${.35 * (1 - left)})`; g.beginPath(); g.ellipse(2, 2, 17, 10, 0, 0, 7); g.fill() } g.restore()
     requestAnimationFrame(frame)
   }; requestAnimationFrame(frame)
-  await new Promise(r => { done = r }); done = null; cur.on = false; hint.style.transition = 'opacity .4s'; hint.style.opacity = 0; for (let i = 0; i < 12; i++) { kg.globalCompositeOperation = 'destination-out'; kg.fillStyle = 'rgba(0,0,0,.3)'; kg.fillRect(0, 0, W, H); await wait(40) } kg.globalCompositeOperation = 'source-over'; await wait(1100)
+  await new Promise(r => { done = r }); done = null; cur.on = false; hint.style.transition = 'opacity .4s'; hint.style.opacity = 0; for (let i = 0; i < 12; i++) { kg.globalCompositeOperation = 'destination-out'; kg.fillStyle = 'rgba(0,0,0,.3)'; kg.fillRect(0, 0, W, H); await wait(40) } kg.globalCompositeOperation = 'source-over'; await wait(700)
+  if (after) { // 擦干净的地方，他补上三个字：从左到右一笔一笔显出来
+    const nw = mk(); after(nw.getContext('2d'), W, H); cur.x = 9e3; ui.snd('pen', { vol: .6 }); const X0 = x0 - 4, X1 = x0 + 150, t0 = performance.now(); let k = 0, tick = t0
+    while (k < 1) { await new Promise(requestAnimationFrame); const n = performance.now(); k = Math.min(1, (n - t0) / 1300); if (n - tick > 260) { tick = n; ui.snd('pen', { vol: .5 }) } kg.clearRect(0, 0, W, H); kg.drawImage(nw, X0 * 2, (y0 - 6) * 2, (X1 - X0) * k * 2 + 1, (y1 - y0 + 12) * 2, X0, y0 - 6, (X1 - X0) * k + .5, y1 - y0 + 12) }
+  }
+  await wait(1100)
   pop(); el.style.opacity = 0; await wait(500); run = false; el.remove(); return { score: 1 }
 }

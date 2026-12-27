@@ -1,6 +1,6 @@
 // 通用 !call 演出（盖在画面上的、不依赖具体地图的）。跟某张地图绑定的写在那张地图模块的 calls:{}，同名时地图的优先。
 // 写法：registerCall('名字', async (game, ...参数) => {...})。小游戏模块也可以在这里 import 登记。
-import { h, wait, rng, canvas2d, svg } from '../ui/dom.js'
+import { h, wait, rng, svg } from '../ui/dom.js'
 import { postmark, ornamentEl, portraitEl } from '../ui/artkit.js'
 import { CATS } from '../ui/codex.js'
 
@@ -9,8 +9,8 @@ export default function (game) {
   C('zhouyi_postbag', g => { g.setOutfit('postbag'); g.ui.snd('confirm') })
   C('redlight_map_open', redlightOpen); C('redlight_map_close', redlightClose)
   C('env_show', envShow); C('env_hide', envHide); C('p0_card', p0Card)
-  C('to_title', g => { const go = () => { if (g.story.running) return void setTimeout(go, 60); if (!g.opts.fast && !g.opts.autoplay) g.toTitle(false) }; setTimeout(go, 60) })          // 全剧终：回到标题。再点"继续"，就在铺子门口，随便走
-  C('postcard_front', postcard); C('credits', credits)
+  C('to_title', g => { const go = () => { if (g.story.running || g.story.ending) return void setTimeout(go, 60); if (!g.opts.fast && !g.opts.autoplay) g.toTitle(false) }; setTimeout(go, 60) })          // 全剧终：回到标题。再点"继续"，就在铺子门口，随便走
+  C('credits', credits); C('mail', async g => (await import('../ui/mini/mail.js')).default(g))
 }
 
 // ---------- 第一章：那封退了十回的信，搁在眼前让人看清楚 ----------
@@ -60,20 +60,6 @@ function redlightOpen(g) {
 }
 function redlightClose(g, quiet) { if (!red) return; clearInterval(red.id); const { el } = red; red = null; el.classList.add('bye'); setTimeout(() => el.remove(), 600); if (!quiet) g.ui.snd('paper') }
 
-// ---------- 彩蛋：湿掉的明信片（正面） ----------
-function postcard(g) {
-  const W = Math.min(innerWidth * .9, 560, innerHeight * 1.15), H = W * .68, [c, q] = canvas2d(W, H), k = W / 560, r = rng(77); q.scale(k, k)
-  q.fillStyle = '#f3ecdc'; q.fillRect(0, 0, 560, 381); q.save(); q.beginPath(); q.rect(20, 20, 520, 341); q.clip()
-  const sky = q.createLinearGradient(0, 20, 0, 200); sky.addColorStop(0, '#8aa0ae'); sky.addColorStop(1, '#d8d4c2'); q.fillStyle = sky; q.fillRect(0, 0, 560, 210)
-  for (let j = 0; j < 3; j++) { q.fillStyle = ['#8fa3ad', '#64808c', '#3f5c68'][j]; q.beginPath(); q.moveTo(0, 220); for (let x = 0; x <= 560; x += 34) q.lineTo(x, 130 + j * 26 - r() * 44 - Math.sin(x / 90 + j) * 12); q.lineTo(560, 220); q.fill() }
-  q.fillStyle = '#4b7486'; q.fillRect(0, 206, 560, 180); q.strokeStyle = 'rgba(232,240,236,.7)'; for (let i = 0; i < 70; i++) { const y = 212 + r() * 150, x = r() * 560; q.lineWidth = 1 + (y - 206) / 70; q.beginPath(); q.moveTo(x, y); q.lineTo(x + 10 + r() * 40, y); q.stroke() }
-  q.strokeStyle = 'rgba(28,38,46,.5)'; q.lineWidth = 1.5; for (let i = 0; i < 130; i++) { const x = r() * 580, y = r() * 360; q.beginPath(); q.moveTo(x, y); q.lineTo(x - 7, y + 22); q.stroke() }
-  // 湿痕：把颜色晕开一圈
-  for (let i = 0; i < 9; i++) { const x = r() * 560, y = r() * 380, R = 18 + r() * 60, d = q.createRadialGradient(x, y, R * .3, x, y, R); d.addColorStop(0, 'rgba(243,236,220,.34)'); d.addColorStop(.86, 'rgba(243,236,220,.2)'); d.addColorStop(.93, 'rgba(60,80,90,.34)'); d.addColorStop(1, 'rgba(60,80,90,0)'); q.fillStyle = d; q.fillRect(x - R, y - R, 2 * R, 2 * R) }
-  q.restore(); q.fillStyle = 'rgba(243,236,220,.9)'; q.font = '700 30px WenKai,serif'; q.fillText('洱海', 44, 64); q.font = '16px WenKai,serif'; q.fillText('雨天', 46, 88)
-  g.ui.snd('paper'); return g.ui.card('.pcard', h('div.lift', { style: { transform: 'rotate(-3deg)', animation: 'rise .8s' } }, c), { minMs: 900, hint: '翻过来' })
-}
-
 // ---------- 片尾 ----------
 async function credits(g) {
   const { ui } = g, line = (a, b) => h('div.cr', h('span', a), h('b', b)), sec = (t, ...k) => h('div.cs', h('h4', t), k)
@@ -84,13 +70,15 @@ async function credits(g) {
     sec('也在', line('淋着雨', '罗荃'), line('烤乳扇', '大鹏'), line('听主任的', '段三爷'), line('主任', '主任'), line('见过太阳了', '小林')), pic('duansanye'),
     sec(`《${g.S.flags.song || '等风停'}》`, ui.pool('lyric_song').map(t => h('p', t)), h('p', { style: { opacity: .6 } }, '词曲　阿坤　　鼓　阿木（寄来的）')), sec('猫', h('p', CATS.map(c => c.name).join('　'))), sec('没有出场', h('p', '急　尽快　在吗'), h('p', '今晚能给吗')), sec('地点', h('p', '大理　深圳')),
     h('div.cs.last', postmark({ mid: '妥投', size: 120, color: '#f3ecdc', waves: false, rot: -8 }), h('p', '谢谢你来取信。')))
-  const el = h('div.mini.cred', roll); ui.root.append(el); g.audio.music('credits', { fade: 2 })
+  const wall = g._wall, el = h('div.mini.cred' + (wall ? '.over' : ''), roll); g._wall = null; ui.root.append(el);   // wall：钉满明信片的那面墙，字幕就在它上面滚
+  g.audio.music('credits', { fade: 2 })
   let over = false, y = innerHeight, sp = 1, last = performance.now(); const born = last
+  const hint = h('div.hint', '按住，快一点'); el.append(hint); setTimeout(() => hint.classList.add('off'), 6000)
   const pop = ui.layer('mini', { repeat: true, key: k => { if (k === 'back' && performance.now() - born > 2500) over = true; if (k === 'ok') sp = 5 }, keyup: () => { sp = 1 } })
   el.addEventListener('pointerdown', () => { sp = 5 }); for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => { sp = 1 })   // 按住快放
   const end = () => -(roll.offsetHeight - innerHeight * .62)
   while (!over && y > end() && !(ui.opts.fast && ui.opts.autoplay)) { await new Promise(requestAnimationFrame); const n = performance.now(), dt = Math.min(50, n - last); last = n; y -= dt * .042 * sp; roll.style.transform = `translateY(${y.toFixed(1)}px)` }
   if (!over) await g.hold(3.5)
   if (g.ui.isBlack && !g.ui.isBlack()) await g.ui.fade('out', .1)
-  pop(); el.classList.add('bye'); await wait(ui.opts.fast ? 0 : 600); el.remove()
+  pop(); el.classList.add('bye'); await wait(ui.opts.fast ? 0 : 600); el.remove(); wall?.remove()
 }

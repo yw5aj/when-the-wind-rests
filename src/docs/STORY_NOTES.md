@@ -42,7 +42,7 @@
 | 我来得早 / 从不坐 / 揉手腕 | ch1_ayun、ch1_night | 终章：坐下；信里"手酸不酸" |
 | 没人记得阿云长相；小满每次都重新自我介绍，后来写在手心 | ch1–ch4 | 雨后，两人同时想起她左边眉毛里有颗痣 |
 | 有人欠大鹏乳扇，他想不起是谁 | npc_dapeng_* | 阿云临走交代；雨后大鹏想起来了 |
-| 合影里她那块是一片白 | ch2_stop | 尾声 |
+| 合影里她那块是一片白 | ch2_stop | 尾声骑车送别 |
 | 大鹏的腿，三次三个说法 | npc_dapeng_1、2 | 第三章 |
 | 小满懂 C17、申诉时限、取餐码 | ch1_print、ch2_market | 第三章 |
 | 罗总"以前没有头发"（阿云说） | ch2_night | 第四章：法师 |
@@ -101,7 +101,8 @@
 - ch5_letter / ch5_rain　重逢。
 - ch5_shore　罗荃淋雨。
 - ch5_tea / ch5_zhouyi　在场了。
-- ch5_week / ch5_leave / ch5_shenzhen / ch5_back / ch5_review / ch5_postcard / ch5_you
+- ch5_week / ch5_ride / ch5_back / ch5_wipe / ch5_mail（ch5_you 不在主线里，从标题页进）
+- 结尾只留一个：小满说出“万一你是个好人”，他肯好好回信，她问“你还来不来”，他答“来”。年夜饭、南门、红绿灯、评审、深圳湾都删了——各有各的好，但场场都像在告别。明信片上每张只许是一个人非说不可的一句小话，不拿来交代剧情。
 
 
 ---
@@ -206,8 +207,8 @@
 | ch5_stone → ch5_sit → ch5_letter → ch5_rain | seabed | 触发区，尽头 | c5_walk2 | c5_stone…c5_rain | 自动去 pier:rain |
 | ch5_shore | pier | 进图自动(rain) | c5_rain | c5_shore | 看看罗总 |
 | ch5_luo | pier | 和罗总说话 | c5_shore | c5_luo | 自动去 shop:after_rain |
-| ch5_tea → ch5_zhouyi ‖ ch5_sitting → ch5_week → ch5_feast | shop / pier | 进图自动(after_rain)；‖ 处放开操作（小满离队），玩家自己走过雨后的古城，进 pier 自动演 ch5_sitting，再连播 | c5_luo | c5_tea c5_zhouyi c5_week c5_feast | 自动去 oldtown:leave |
-| ch5_leave → … → ch5_you | oldtown 起 | 进图自动(leave)，连播到底 | c5_feast | c5_leave c5_done c5_you | 片尾后。`c5_done` 之后可从标题"接着送"回到 shop 自由走动（建议），此时用 npc_*_5 |
+| ch5_tea → ch5_zhouyi ‖ ch5_sitting → ch5_week → ch5_ride → ch5_back ‖ ch5_wipe → ch5_mail | shop / pier / erhai_road / office | 进图自动(after_rain)；第一个 ‖ 放开操作，玩家自己走到 pier 自动演 ch5_sitting，连播到办公室；第二个 ‖ 玩家自己走过去擦白板 | c5_luo | c5_tea c5_zhouyi c5_week c5_leave c5_win c5_wiped c5_done | 字幕在明信片墙上滚完，回标题。"继续"停在铺子里自由走动，此时用 npc_*_5 |
+| ch5_you | shop:future | 标题页"给一年后的自己写封信"（通关后、没写过才有） | c5_done | c5_you | 回标题 |
 
 自由走动时的 NPC 对话：`npc_<id>_<章>` 按 S.ch 取，没有当前章就取最近的一章。常驻：npc_xiezhen_1 npc_nanmen_dashu npc_niangniang npc_doufu npc_dajie（饵块摊，随 delivered 变）npc_erge_2（稻田）npc_shenji_3 npc_sanhao_3（民宿）npc_zhuren（双廊）。
 可选小戏：ch3_qiuku（oldtown 衣服摊，c3_done 后一次）。
@@ -229,14 +230,14 @@
 look_*：jiamuqiang jiamubiao tuijianjia zixingche majiangzhuo kongwan（shop；kongwan 只在 c5_week 后）；shangmen jing youtong gedan haibao（oldtown）；gaoshipai zhuangzi（pier）；rangang zhaobi（zhoucheng）；shanbei yaoyi paihang guali（cangshan）；kaoqin yuwang（shuanglang）；wuyin manyi niaoming yijianxiang fangka（hotel）；zixingche2 jiezhi yuqiang（seabed）。
 
 ## G. 点名（points）
-- plane：无。office：door_out（大楼门外，ch5_postcard）
+- plane：无。
 - pier：car、water（栏杆外水面）、pier_end（栈桥尽头，阿云的位置）、bench、sea_gate（湖口）、pier_in、pier_mid
 - shop：door、door_in（门槛）、counter、backdoor、letter（柜台上的信）、table / table2 / table3（小院三个座位）
 - oldtown：alley1、alley2（背街小巷）、stall1（菜摊前）、nanmen1 / nanmen2 / nanmen3、trike、alley_out
 - erhai_road：trike。zhoucheng：gate、yard、cabinet（柜子前）、bench、bench2（田边并排）、field（田埂）
 - cangshan：path_up（土豆棚往上）、terrace_in、terrace、lake_view（栏杆外）、path_down、path_exit、hut_door、hut_path、hut_yard
 - 三个迷宫：boss。hotel：luo_desk。seabed：stone、stone_side
-- shop 的 table 系列在 ch5_feast 也用；拼桌、十来个人由地图的 spawn `feast` 布置。
+- shop 的 table 系列：三道茶用。
 出生点：office:default day rain；plane:default；pier:arrive night gale rain after；shop:morning after_rain feast future；oldtown:akun_night nowind leave；erhai_road:leave；zhoucheng:xizhou ranfang_dusk；cangshan:morning inn_golden snowpath；maze_*:start；hotel:lobby。
 
 ## H. !call 演出，希望怎么演

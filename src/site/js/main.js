@@ -152,6 +152,7 @@ async function toTitle(first) {
   const r = await p; eng.player.visible = true
   await ui.fade('out', opts.fast ? 0 : .8); ui.hud.show('title')
   if (r.act === 'new') { resetState(); return newGame() }
+  if (r.act === 'letter') { load(r.slot); game.setOutfit(S.flags.outfit || 'postbag'); game.audio.setMuffle(S.muffle ?? 0, .5); partyKey = ''; return void game.startScene('ch5_you') }   // 标题页上的"给一年后的自己写封信"
   return enterSave(r)
 }
 game.toTitle = toTitle

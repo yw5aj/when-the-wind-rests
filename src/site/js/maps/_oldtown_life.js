@@ -160,7 +160,7 @@ const G2 = (id, sp) => g => g.gotoMap(id, sp)
 const openMap = g => { setTimeout(() => g.openMenu('map'), 80) }
 export const rules = {
   enter: [
-    { scene: 'ch1_nanmen', if: 'c1_ayun && !c1_nanmen' }, { scene: 'ch1_letter', if: 'c1_boss && !c1_song' }, { scene: 'ch4_down', if: 'c3_done && !c4_down' }, { scene: 'ch5_leave', if: 'c5_feast && !c5_leave' },
+    { scene: 'ch1_nanmen', if: 'c1_ayun && !c1_nanmen' }, { scene: 'ch1_letter', if: 'c1_boss && !c1_song' }, { scene: 'ch4_down', if: 'c3_done && !c4_down' }, { scene: 'ch5_ride', if: 'c5_feast && !c5_leave' },
     { do: G2('maze_wind', 'start'), if: 'c1_kailu && !c1_boss', once: false },
   ],
   trigger: {

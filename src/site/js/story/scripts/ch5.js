@@ -693,14 +693,14 @@ export default String.raw`
 !anim zhouyi sit loop
 !wait 1
 !call sit_afternoon
-!wait 1.8
+!wait 1.2
 > 他想起今天下午有个会。想了一下，忘了是什么会。
-!wait 2
+!wait 1.2
 > 太阳从左边走到右边。
-!wait 4
+!wait 2.2
 > 吃了两个粑粑。一个甜的，一个咸的。
-!tod golden 6
-!wait 1.8
+!tod golden 4
+!wait 1
 !anim zhouyi phone
 !ticket 退票　已提交（退款 37 元）
 !goto ch5_week
@@ -708,194 +708,15 @@ export default String.raw`
 @scene ch5_week
 !music theme_walk 2
 !call week_montage
-> 礼拜五。帮卖菜的嬢嬢搬菜。钱盒子还是放在左边。
-!wait 1.5
 > 礼拜六。段三爷说，石骡子挪地方了，往里头挪了一尺多。
 > "主任可以作证。"
-!wait 2.5
-> 礼拜天。上午学扎染，袖子全蓝了。下午陆一鸣在院子里睡着了，没有记录。
-!wait 1.5
+!wait 1.8
 > 礼拜一。
 !wait 1.5
 > 礼拜一过得挺好的。
-!wait 2.5
-!if guest_sneeze sn
-!goto t2
-#sn
-> 静音楼收到一条新评价，五颗星，就一个字：响。
-!wait 1.5
-#t2
-> 礼拜二，睡过了头。
-!wait 1.5
-> 礼拜三，下了一场小雨。古城里没有人收衣服。
-!sfx fry
-!amb feast
-!sfx crowd_laugh
-!wait 1
+!wait 2.2
 !cut
 !set c5_week 1
-!goto ch5_feast
-
-@scene ch5_feast
-!music feast
-!map shop feast
-!tod night 0
-!amb feast
-!call fe_place
-!fade in 0.5
-> 走的前一天晚上。慢递铺的小院摆了两张桌子拼起来，还是不够坐。
-!call fe_shot sufen
-!wait 0.7
-!call fe_shot boss 3
-> 素芬端菜，阿奶骂人，段三爷剥蒜，主任站在椅背上，面前单独一只碗。
-!call fe_shot dapeng
-大鹏：让一让让一让！乳扇！新炉子烤的！
-小满：陆老师，你别躺着了，搬凳子！
-!call fe_shot lu
-!call fe_lu
-陆一鸣：来了来了。
-> 他真的来了，跑着的，鞋都没穿好。
-!wait 0.6
-!call fe_shot akun
-阿坤：我唱一个？
-!call fe_shot anai
-阿奶：吃完再唱，你一唱他们就不夹菜了。
-!wait 0.6
-!call fe_shot dish cut
-!wait 0.4
-!call fe_shot dish2
-> 酸辣鱼，生皮，凉鸡，炒饵块。
-!wait 1.9
-!call fe_shot dish3
-> 一大盆见手青，炒了二十五分钟。
-!call fe_shot zy
-周逸：这个，里头放了薄荷。这个是腌过的木瓜，不是醋。这个……这个是什么？
-!call fe_shot sufen
-素芬：树花。长在树上的，软的。
-!call fe_shot zy
-!anim zhouyi eat
-> 他夹了三次。
-!wait 0.7
-!if market_opt mk
-!goto lz
-#mk
-!call fe_shot nm
-> 卖菜的嬢嬢也来了，坐在阿奶旁边，一晚上没停过嘴，香菜剩了一大把，谁也不许动，说是留给"那个挪摊子的"。
-#lz
-!show luozong @feast_door
-!call fe_door
-!call fe_shot door
-> 门口有人敲了敲门框。罗总站在外头，提着一箱东西，鞋底擦得很干净。
-罗总：我路过。
-!wait 0.9
-!call fe_xm
-!call fe_shot box
-> 小满放下筷子，走过去，低头看了看那个箱子。
-小满：什么？
-罗总：小板凳。矮的。
-!wait 0.9
-!call fe_back
-!wait 0.4
-!call fe_shot anai 1.8
-> 小满回头看阿奶。阿奶夹了一块鱼，挑刺，头也没抬。
-阿奶：人够高的，挡着灯了。进来坐。
-!wait 0.9
-!call fe_shot wide 2
-!call fe_luo
-!call fe_shot luo
-> 罗总坐下了，坐在最边上，膝盖顶着下巴。段三爷看看他，看看主任。
-段三爷：主任说，你把蒜剥了。
-罗总：……哎。
-!wait 0.9
-!call fe_shot wide
-> 吃到一半，下起了毛毛雨。谁也没有搬桌子。
-!weather rain 0.15 3
-!wait 0.7
-!call fe_shot bowl
-!call fe_bowl
-> 桌子当中空着一个位子，放着碗筷，一直没有人问是给谁的。雨落进那只碗里，叮，叮，叮。
-!wait 1.9
-!call fe_shot bowl 1.6
-!call fe_put
-大鹏：（他往那只碗里放了一串乳扇）四十二。
-!wait 1.2
-!call fe_pair
-!call fe_shot pair
-小满：周一。
-周逸：嗯。
-小满：明天礼拜四。
-周逸：嗯。
-小满：你叫周逸。
-!wait 0.7
-周逸：我知道。
-小满：我就是跟你说一声。
-!wait 0.9
-!call fe_shot akun
-阿坤：吃完了没有？我唱了啊！
-!sfx guitar_start
-!call fe_shot wide 5
-> 这一回，没有人点歌。
-!wait 1
-!cut
-!weather none 0 0
-!music oldtown_soft 2.5
-!amb morning
-!set c5_feast 1
-!save
-!map oldtown leave
-
-@scene ch5_leave
-!tod dawn 0
-!wind 0.6 0 0.4 0
-!music oldtown_soft
-!show dapeng @nanmen1
-!show akun @nanmen2
-!show anai @nanmen3
-!show xiaoman @trike
-!call lv_place
-!fade in 0.5
-> 南门。风火轮停在路边，"轮"字的漆补上了，补得有点歪。
-!call lv_shot all 1.6
-!wait 0.8
-!call lv_shot dp
-!call lv_give dapeng
-大鹏：哥，这个你带着，真空的，乳扇。
-周逸：多少钱？
-大鹏：有人付过了。
-!wait 0.7
-大鹏：昨天下雨，我收摊，碗里接了半碗水，底下沉着这么大一个贝壳。里头有颗珠子。
-大鹏：我也不晓得值几串。就当清了。
-!wait 1
-!call lv_shot akun
-!if song_name>=3 s3
-!if song_name>=2 s2
-阿坤：《等风停》。你回去听，记得把耳机摘了，外放。
-!goto a
-#s2
-阿坤：《米线坨了》。昨天有人点了。三十一首，我没收他钱。
-!goto a
-#s3
-阿坤：《瓷砖七折》。阿木说下个月过来，把那一下空拍，当面还我。
-#a
-!wait 0.7
-!call lv_shot anai
-!call lv_bag
-> 周逸把那只邮差绿的挎包摘下来，擦了擦，还给阿奶。
-阿奶：背着。
-周逸：我那边不送信。
-阿奶：哪个晓得呢。
-!call lv_stool
-> 她又从胳膊底下抽出一个小马扎，新的，塞进他怀里。
-阿奶：这个也带着。
-!wait 1
-周逸：阿奶。
-阿奶：莫讲。走。
-!call lv_go
-> 她转身就走，走得很快，一次都没有回头。走到巷口，拿袖子擦了一下脸。
-!call lv_gone
-!hide anai
-!music ride_soft 2.5
-!cut
 !goto ch5_ride
 
 @scene ch5_ride
@@ -904,6 +725,7 @@ export default String.raw`
 !wind 0.6 0 0.4 0
 !music ride_soft
 !fade in 0.5
+!where 洱海边　礼拜四 清早　去机场
 !call leave_roll
 > 风火轮沿着洱海走。车没有烫，小满还是停了一下。
 !wait 1
@@ -945,215 +767,61 @@ export default String.raw`
 !call leave_wide
 小满：烦死了。坐稳！
 !call leave_go
-!amb city
-!music shenzhen 2.5
 !cut
 !set c5_leave 1
-!goto ch5_shenzhen
-
-@scene ch5_shenzhen
-!map office day
-!tod noon 0
-!music shenzhen
-!amb city
-!call crossroad_open
-!fade in 0.5
-!ticket 礼拜四 11:20　大理 → 深圳（没有订返程）
-!where 深圳　科苑路口　礼拜五 上午
-> 深南大道，科苑路口。周逸从地铁口多走了八百米，站在路边。
-> 红灯。七十八。
-> 等灯的骑手，黄的蓝的绿的，停了一排。有人在啃包子。
-!wait 1.5
-!sfx voice_play
-!call crossroad_voice
-> 他点开一条语音。妈妈的，六十秒，录满了。
-妈妈：吃饭了吗？我也没什么事啊，我就是跟你讲，楼下那个谁，她家的狗生了，四只，三只黑的一只花的，我说你要不要，她说……
-!wait 2
-> 他从头听到了尾。
-!call crossroad_wide
-!wait 0.6
-> 三，二，一。绿灯。
-!sfx green
-!call crossroad_green
-> 哗的一下，都走了。
-!wait 1.5
-> 周逸：还没吃。妈，那只花的给谁了？
-!cut
-!call crossroad_close
 !goto ch5_back
 
 @scene ch5_back
+!set c5_win 1
+!map office day
 !tod office 0
+!music shenzhen 2.5
 !amb office_hum
 !call back_place
-!fade in 0.4
-> 十九楼。工位还是那个工位。显示器边上那层便利贴，最底下一张卷了边。
-> 周逸把别的都揭了，把那一张压平，留着。
-!wait 1.1
-!call back_lin
-小林(惊讶)：逸哥！你黑了！
-周逸：嗯。
-小林：你袖子怎么是蓝的？
-周逸：洗不掉。
-!wait 0.5
-!call back_sleeve
-周逸：好看吧。
-!wait 0.8
-!move zhouyi @window walk
-!call back_window
-> 周逸走到落地窗跟前，往下看。街角那块空地，四个桩印子。从这里看，连得起来一个方框。
-!wait 1.2
-!set c5_win 1
+!fade in 0.5
+!where 深圳　十九楼　礼拜五 上午
+!wait 2.2
 !call back_free
 !quest q5_wipe 开始 白板还在那边 @office#wipe
 
 @scene ch5_wipe
+// 从头到尾没有台词：玩家擦掉"低优，暂缓"，周逸补上"这期做"，大屏上那张红的工单自己变了
 !quest q5_wipe 完成
 !call wipe_board
 !call wipe_after
-> 他回到白板那儿。第三条，"等红绿灯时长（低优，暂缓）"。他从抽屉里翻出一瓶酒精，倒在纸巾上，把"低优，暂缓"擦掉了。手上凉了好一阵。
-!wait 0.8
-!cut
-!goto ch5_review
-
-@scene ch5_review
-!call review_on
-!fade in 0.3
-> 一月。第四次评审。
-!call rv_shot map
-> 投影上是一张油纸的照片，四十一个路口，画着甘蔗、交警、水坑。
-!wait 0.4
-!call rv_shot k
-老K：周一，第四版了。我一直想问，这根到底是什么？
-!call rv_shot cane
-周逸：甘蔗。
-!call rv_shot k
-老K：……需求文档里为什么有甘蔗？
-!call rv_shot me
-周逸：他收摊就是十点整。
+!wait 1.4
+!call screen_sign
 !wait 0.6
-周逸：路径规划，把等灯时间算进去。站点申诉过，我回了"收到"，没看。
-周逸：代码改一行。平均送达，加五十八秒。
-!call rv_k surprised
-!call rv_shot k
-老K：加？
-周逸：加。
-!call rv_k angry
-老K：我们三期叫"再快一分钟"！
-!call rv_shot me
-周逸：嗯，这一分钟不是我们的。
-!wait 1.5
-!call rv_shot all
-老K：超时率呢？集团问起来呢？
-周逸：涨两个点。集团我去讲。
-!call rv_k deadpan
-!call rv_shot k
-老K：……你去趟大理，回来搞我是吧。
-!wait 1.1
-!call rv_shot slow
-周逸：老K，你点的那单酸菜鱼，大前年九月，台风那天。后来没送到。
-老K：……什么酸菜鱼？
-周逸：我给你讲讲。
+!goto ch5_mail
+
+@scene ch5_mail
+!music credits 3
+!stamp stamp_yu quiet
 !cut
-!call review_off
-!call rv_shot desk
-!fade in 0.3
-!call rv_shot desk2
-> 晚上七点零五分。
-!anim zhouyi typing
-> 提交说明：路径规划计入等灯时长。还大鹏 58 秒。
-!sfx enter_key
-!wait 0.4
-!sfx phone_buzz
-> 站点反馈：高新南四道早高峰出车口也要等，能加吗
-> 周逸点开了附件，把三张照片都看完了。
-> 周逸：收到。是学府路往南第二个口吧？我明早八点过去站一会儿，看看是几秒。
-!sfx order_done
-> 【P0】异常工单　订单 #0000001
-> 状态：已签收。关单人：粤海二站　杨小满
-> 备注：处理人态度尚可。
-> 过了一分钟，底下又多出一行：灯还给他留着。
-!wait 1.2
-!call back_plant
-> 小林端着水壶，正在浇那盆绿萝。
-!call back_ask
-周逸：小林，那个是塑料的。
-!call back_know
-小林：我知道啊。
-!call back_ask
-周逸：……你知道？
-!call back_know
-小林：第一天就知道了。旁边那盆是真的，我浇完手里还剩点水。
-!call rv_lin
-!call rv_shot lin
-小林：我看你每次都看着我，欲言又止的。我还以为你喜欢看人浇花。
-!wait 1
-小林：逸哥，你上次看见太阳是什么时候？
-!wait 0.8
-周逸：今天早上，七点十二。科苑路那边，从两栋楼中间出来的，有点扁。
-!wait 1.1
-周逸：你周报写完没有？
-小林：没。
-周逸：明天写。走。
-小林：去哪儿？
-!call rv_stool
-> 周逸从桌子底下抽出一个小马扎。
-周逸：楼下。走过去二十分钟。
-!music reunion_soft 3
-!amb waves
-!cut
-!call bay_walk
-!fade in 0.6
-> 深圳湾。海是黑的，有一点亮，一直在动。风是咸的。
-!wait 2.2
-!call bay_close
-小林：……真的能走到啊。
-周逸：嗯。
-!wait 1.5
-小林：逸哥，就一个马扎。
-周逸：你坐。我站惯了。
-!wait 1.5
-周逸：……不对。我们轮流坐。
-!wait 1.6
-!call bay_far
-!wait 5
-!fade out 3
+!map shop future
+!amb none
+!call mail
 !set c5_done 1
-!save
+!save now
 !call credits
-!goto ch5_postcard
+!call to_title
 
-@scene ch5_postcard
-!map office rain
-!tod overcast 0
-!amb rain_city
-!weather rain 0.5 0
-!music none
-!fade in 2
-> 又过了些日子。南山下雨。
-!sfx phone_desk
-> 前台：逸哥，楼下有你的信，湿的，你要不要……
-!wait 0.6
-> 话没有说完。椅子还在转，人已经下去了。
-!wait 1.5
-!call postcard_front
-!letter postcard
-!call lobby_in
-!wait 2.2
-> 周逸拿着明信片，在大堂站着。外面的人都在跑，都打着伞。
-!wait 1.5
-!call lobby_out
-!move zhouyi @door_out walk direct
-> 他出去站了一站。
-!call rain_stand
-!wait 0.6
-!stamp stamp_yu
-!music shop_night 2.5
-!amb crickets
-!cut
-!goto ch5_you
+@scene data_mail
+// 两个人来回寄的明信片，一句一张（ui/mini/mail.js 直接读这一段）。最后一句旁白是小满写在墙上那张底下的。
+小满：米线涨了五毛。跟你没关系，我就是告诉你。
+周逸：收到。为什么涨？
+小满：你问我，我问谁。
+周逸：今天没吵赢。没打给你，太晚了。
+小满：我又没睡。
+周逸：第四版，过了。等红灯的时间，算进去了。你跟大鹏讲，还他了。
+小满：讲了。他半天没说话，乳扇烤糊两串。
+小满：昨天下雨，没去收。洇掉的都是骂你的。
+小满：你还来不来？我就是问一声。
+周逸：来。礼拜六到。
+> 人都到三天了，它才到。
 
 @scene ch5_you
+// 不在主线里：通关以后，标题页上想写的人自己点进来
 !tod dusk 0
 !music shop_night
 !amb crickets
@@ -1170,6 +838,7 @@ export default String.raw`
 阿奶：没什么要紧事也可以写。
 !wait 1
 !minigame futureletter
+!if !mini_futureletter bye
 !wait 1.5
 !call ep_you done
 > 阿奶把信收进抽屉，擦了擦手。
@@ -1178,10 +847,19 @@ export default String.raw`
 阿奶：到时候，人要来啊。
 !wait 2
 !cam pull 2 6
+#bye
 !fade out 1.5
 !set c5_you 1
 !save
 !call to_title
+
+@scene npc_xiaolin_5
+小林(惊讶)：逸哥！你黑了！
+周逸：嗯。
+小林：你袖子怎么是蓝的？
+周逸：洗不掉。
+!wait 0.5
+周逸：好看吧。
 
 @scene npc_dapeng_5
 大鹏：新炉子。旧的那个，有人说在下关看见过，还在滚。

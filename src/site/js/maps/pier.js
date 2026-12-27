@@ -428,8 +428,8 @@ async function seaOpens(g) {
 // ───────── 晴天：坐一下午 ─────────
 function sitAfternoon(g) {
   const { eng } = g, fast = g.opts.fast; if (fast) return
-  eng.lights.set({ ...LOOK.noon, clouds: .5, light: [138, 40], sun: [22, 22], cloudShadow: .35 }); eng.lights.set({ ...LOOK.noon, clouds: .5, light: [236, 38], sun: [342, 14], lightCol: '#ffe2b4', cloudShadow: .35 }, 17)
-  eng.cam.pullBack(.9, 9); let t = 0; const map = eng.map, off = eng.onUpdate(dt => { t += dt; const k = ss(0, 2, t) * (1 - ss(19, 24, t)); eng.clock.t += dt * 2.2 * k; if (M.clouds) M.clouds.position.x += dt * 26 * k; if (t > 24 || eng.map !== map) off() })
+  eng.lights.set({ ...LOOK.noon, clouds: .5, light: [138, 40], sun: [22, 22], cloudShadow: .35 }); eng.lights.set({ ...LOOK.noon, clouds: .5, light: [236, 38], sun: [342, 14], lightCol: '#ffe2b4', cloudShadow: .35 }, 12)
+  eng.cam.pullBack(.9, 9); let t = 0; const map = eng.map, off = eng.onUpdate(dt => { t += dt; const k = ss(0, 2, t) * (1 - ss(14, 18, t)); eng.clock.t += dt * 2.2 * k; if (M.clouds) M.clouds.position.x += dt * 26 * k; if (t > 18 || eng.map !== map) off() })
 }
 
 // ───────── 小互动 ─────────
