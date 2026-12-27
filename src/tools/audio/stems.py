@@ -1,8 +1,9 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """各轨配比：python3 tools/audio/stems.py [id...]  输出每轨 [响度, 相对最响旋律轨, 发声占比]"""
 import sys,threading,http.server
 from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory='/home/claude/when-the-wind-rests/src/site',**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=_SRC + '/site',**k)
     def log_message(s,*a): pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8116),H); threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:

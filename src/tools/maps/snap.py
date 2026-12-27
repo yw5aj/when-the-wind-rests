@@ -1,8 +1,9 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """地图截图： python3 tools/maps/snap.py 脚本.py （脚本里用 open_(url,vp) / step(pg,秒) / snap(pg,名)）。
 vp: d=960x540  p=412x915  l=915x412"""
 import sys, pathlib, time
 from playwright.sync_api import sync_playwright
-OUT = pathlib.Path('/home/claude/when-the-wind-rests/src/shots/coast'); PORT = 8111
+OUT = pathlib.Path(_SRC + '/shots/coast'); PORT = 8111
 VP = {'d': (960, 540), 'p': (412, 915), 'l': (915, 412)}
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

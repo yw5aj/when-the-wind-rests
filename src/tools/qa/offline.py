@@ -1,7 +1,8 @@
 # 断网试玩：联网打开一次，等存好，关掉服务器，再开新网页，把每张图和一场战斗走一遍
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 import sys,subprocess,time
 from playwright.sync_api import sync_playwright
-P=8177; srv=subprocess.Popen(['python3','-m','http.server',str(P),'-d','/home/claude/apps'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
+P=8177; srv=subprocess.Popen(['python3','-m','http.server',str(P),'-d',str(_pl.Path(_SRC).parent.parent)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 U=f'http://localhost:{P}/when-the-wind-rests/'
 A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
 with sync_playwright() as p:

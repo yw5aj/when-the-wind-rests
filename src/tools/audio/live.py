@@ -1,8 +1,9 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """真实 AudioContext 冒烟：每个 music/sfx/amb id 播一遍 + 工程里用到的名字全播一遍 + API 乱序调用。要求零报错"""
 import threading,http.server,time
 from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory='/home/claude/when-the-wind-rests/src/site',**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=_SRC + '/site',**k)
     def log_message(s,*a): pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8106),H); threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
@@ -15,4 +16,4 @@ with sync_playwright() as p:
     print(pg.evaluate("""async()=>{const A=__A.audio,sl=ms=>new Promise(r=>setTimeout(r,ms)),bad=[];A.stop(.1);for(const id of A.ids.sfx){if(!A.sfx(id,{pan:.3,vol:.5}))bad.push(id);await sl(60)}
       for(const id of A.ids.ambience){A.ambience(id,{fade:.1});const a=A.amb.get(id),n=a.def.loops.length+(a.def.wind?1:0);for(let i=0;i<60&&a.src.length<n;i++)await sl(100);if(A.amb.size!=1||a.src.length!=n)bad.push('amb:'+id)}
       A.sfx('step',{surface:'wood'});A.sfx('phone_buzz_soft');A.sfx('__proto__');A.sfx('nope');A.ambience(['lake_night','nope2']);A.setMuffle(1,.1);A.setLayers(1);A.duck(true);A.setWind(2);A.setSpace('valley');A.vol.music=.4;A.music('nope3');await sl(300);A.setMuffle(0);A.setLayers(5);A.duck(false);A.preload(['battle','nope4']);A.jingle('victory');A.music('oldtown');A.music('erhai');await sl(4000);const id=A.curId,amb=[...A.amb.keys()];A.stop(.2);await sl(400);await A.pause();await A.resume();return JSON.stringify({bad,id,amb,unknown:A.unknown,state:A.ctx.state,mb:__A.bank.bytes/1e6|0,sfxN:A.ids.sfx.length,ambN:A.ids.ambience.length})}"""))
-    print('errors',E[:10]); pg.screenshot(path='/home/claude/when-the-wind-rests/src/shots/audio/dev.png'); b.close()
+    print('errors',E[:10]); pg.screenshot(path=_SRC + '/shots/audio/dev.png'); b.close()

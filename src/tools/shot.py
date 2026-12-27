@@ -1,8 +1,9 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """截图小工具： python3 tools/shot.py <脚本.py>。脚本里可用 page_at(w,h,url) / snap(page,name)，跑完关浏览器。
 默认视口三种：竖屏 412x915、横屏手机 915x412、桌面 1280x720。"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
-OUT = pathlib.Path('/home/claude/when-the-wind-rests/src/shots/ui'); OUT.mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path(_SRC + '/shots/ui'); OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'http://localhost:8107/'
 VP = {'p': (412, 915), 'l': (915, 412), 'd': (1280, 720)}
 with sync_playwright() as p:

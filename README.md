@@ -24,6 +24,14 @@
 
 *A story RPG set in present-day Dali, Yunnan. A burnt-out product manager from Shenzhen goes to Dali and ends up delivering four very late letters. Plays in the browser on phone, tablet or desktop, about 3–4 hours. In Chinese only.*
 
-游戏用 three.js 写成，画面、角色和音乐都是用代码生成的，由 Shawn 和 [Claude](https://claude.ai) 一起做。更新记录在 [CHANGELOG.md](CHANGELOG.md)，源码在 [src/](src/)（⚠️ 里面有剧透）。
+## 开源
 
-字体：霞鹜文楷、马善政毛笔楷书（SIL OFL 1.1）。3D：[three.js](https://threejs.org)（MIT）。
+游戏用 three.js 写成，画面、角色和音乐都是用代码生成的，由 Shawn 和 [Claude](https://claude.ai) 一起做。源码、剧本和设计文档都在 [src/](src/)（⚠️ 有剧透），更新记录在 [CHANGELOG.md](CHANGELOG.md)。
+
+- **代码**：[MIT](LICENSE)，随便用
+- **故事、美术、音乐**：[CC BY-NC-SA 4.0](LICENSE-CONTENT.md)，可以转载和二创，要署名，不能商用
+- 字体和 three.js：见 [THIRD_PARTY.md](THIRD_PARTY.md)
+
+遇到问题或想一起改，看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+*Code: MIT. Story, art and music: CC BY-NC-SA 4.0. Issues and pull requests are welcome in Chinese or English.*

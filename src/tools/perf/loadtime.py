@@ -1,9 +1,10 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """切图耗时（主线程 CPU 秒，不受别的进程抢占影响）。 python3 tools/perf/loadtime.py [站目录] [画质]
 真机换算：Pixel 10 Pro 大核单线程和这台服务器核大致同级，发热后按 ×1.3~1.6 估。"""
 import sys, os, subprocess, time, json
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(__file__)); from variants import V
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/when-the-wind-rests/src/site'; q = sys.argv[2] if len(sys.argv) > 2 else 'medium'
+root = sys.argv[1] if len(sys.argv) > 1 else _SRC + '/site'; q = sys.argv[2] if len(sys.argv) > 2 else 'medium'
 src = open(os.path.join(os.path.dirname(__file__), 'measure.py')).read(); LOAD = src.split("LOAD = '''")[1].split("'''")[0]
 # 只留载图那段
 LOAD = LOAD.split("  g.onParty(); await")[0] + "  return { load, log: e.loadLog || {} } }"

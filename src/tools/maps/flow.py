@@ -1,6 +1,7 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """快进跑剧情： python3 flow.py 'url参数' [秒]。打印经过的场景/旗标/地图"""
 import sys,time
-exec(open('/home/claude/when-the-wind-rests/src/tools/maps/snap.py').read().split('    t0 = time.time()')[0].replace("sys.argv[1]","'x'")+"""
+exec(open(_SRC + '/tools/maps/snap.py').read().split('    t0 = time.time()')[0].replace("sys.argv[1]","'x'")+"""
     pg=open_(sys.argv[1]+'&fast=1&autoplay=1&shot=1','d','low'); pg.evaluate('()=>{setInterval(()=>game.eng.step(1/15,false),40)}'); t=time.time(); last=None
     T=float(sys.argv[2]) if len(sys.argv)>2 else 60; END=sys.argv[3] if len(sys.argv)>3 else None
     while time.time()-t<T:

@@ -15,7 +15,7 @@ python3 -m http.server 8000 -d site     # 打开 http://localhost:8000/ ，?map=
 bash tools/release.sh --check           # 检查剧本、打包、从头到尾自动跑一遍
 bash tools/release.sh 1.24              # 发版，步骤见脚本开头
 ```
-自动试玩要 python 的 playwright 和 chromium；字体脚本要 fonttools、brotli。`tools/qa/` 等试玩脚本里写死了路径 `/home/claude/when-the-wind-rests/src`，换地方要改。
+自动试玩要 python 的 playwright 和 chromium；字体脚本要 fonttools、brotli。装法：`pip install playwright fonttools brotli pillow && playwright install chromium`。
 
 ## 约定
 - 镜头永不旋转、没有剧烈抖动，怕晕。

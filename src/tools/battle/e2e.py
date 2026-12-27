@@ -1,8 +1,9 @@
 # 真点按钮打仗：python3 e2e.py "troop1,troop2" [policy=smart|mash|auto|flee|lose] [WxH] [shots]
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 import sys,time,json,random
 from playwright.sync_api import sync_playwright
 troops=sys.argv[1].split(','); pol=sys.argv[2]; W,H=map(int,(sys.argv[3] if len(sys.argv)>3 else '960x540').split('x')); shots=int(sys.argv[4]) if len(sys.argv)>4 else 0; extra=sys.argv[5] if len(sys.argv)>5 else ''
-out='/home/claude/when-the-wind-rests/src/shots/battle/'
+out=_SRC + '/shots/battle/'
 JS='''async n=>{for(let i=0;i<n;i++){ if(window.__done)return 'done'; const U=window.B&&B.ui; if(U){ if(document.querySelector('.bt-end'))return 'end'; if(U._cmd)return 'cmd'; if(U._ringOn){ const k=U.ringT.k(); if(k>.955){ if(window.__miss){} else {U._press();} } } } __step(1/40,false); if(i%4==0) await new Promise(r=>setTimeout(r,0)); else await Promise.resolve()} return 'run'}'''
 with sync_playwright() as p:
     ok=True

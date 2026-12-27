@@ -1,9 +1,10 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """截图工具：python3 shot.py <脚本.json|->  每项 {out,w,h,light,specs,view,frames?}。frames: 连续帧条 [{t:..}]"""
 import sys, json, subprocess, time, os
 from playwright.sync_api import sync_playwright
 jobs = json.load(open(sys.argv[1]) if sys.argv[1] != '-' else sys.stdin)
-srv = subprocess.Popen(['python3','-m','http.server','8103','-d','/home/claude/when-the-wind-rests/src/site'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.6)
-OUT='/home/claude/when-the-wind-rests/src/shots/chars/'
+srv = subprocess.Popen(['python3','-m','http.server','8103','-d',_SRC + '/site'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.6)
+OUT=_SRC + '/shots/chars/'
 try:
   with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])

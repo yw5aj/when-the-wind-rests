@@ -1,4 +1,5 @@
 # 玩家的手和眼：开浏览器、点对话、选选项、走路、打仗、存读档。全部走真实输入事件
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 import math, random
 URL='http://localhost:8139/index.html?shot=1&q=low'; W,H=412,860; PROFILE='/tmp/final/profile'
 for _k,_v in dict(ctx=None,pg=None,cdp=None,SEEN=[],STRIP=[],STRIPN=0,FIGHTS=[],MEM=[],MINI={}).items(): globals().setdefault(_k,_v)
@@ -387,7 +388,7 @@ def goto_until(x,z,cond,sec=25):
     return J(cond)
 def keep(tag):
     """存档码落盘（从 exportCode 读出来，跟玩家点"生成"一样的内容）"""
-    c=J("import('./js/state.js').then(m=>m.exportCode())"); open('/home/claude/when-the-wind-rests/src/docs/qa/final_save.txt','a').write('## %s %s\n%s\n'%(tag,time.strftime('%H:%M'),c))
+    c=J("import('./js/state.js').then(m=>m.exportCode())"); open(_SRC + '/docs/qa/final_save.txt','a').write('## %s %s\n%s\n'%(tag,time.strftime('%H:%M'),c))
 def travel(name):
     """邮包地图上点地名，再点"去"。"""
     if st()['layer']!='menu': openbag('地图'); 

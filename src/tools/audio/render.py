@@ -1,3 +1,4 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """离线渲染曲目并做客观检查。
 用法: python3 tools/audio/render.py [id ...] [--gain] [--solo] [--png] [--sec N]
 --gain 把响度校正写回 loudness.js；--solo 逐轨响度；--png 画波形+频谱图"""
@@ -5,7 +6,7 @@ import sys, os, json, threading, re, http.server, urllib.parse
 import numpy as np
 from scipy import signal
 from playwright.sync_api import sync_playwright
-ROOT='/home/claude/when-the-wind-rests/src/site'; OUT='/tmp/audio_wav'; SHOT='/home/claude/when-the-wind-rests/src/shots/audio'; os.makedirs(OUT,exist_ok=True); os.makedirs(SHOT,exist_ok=True)
+ROOT=_SRC + '/site'; OUT='/tmp/audio_wav'; SHOT=_SRC + '/shots/audio'; os.makedirs(OUT,exist_ok=True); os.makedirs(SHOT,exist_ok=True)
 WAV={}
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=ROOT,**k)

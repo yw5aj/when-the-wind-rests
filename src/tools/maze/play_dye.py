@@ -1,4 +1,5 @@
-exec(open('/home/claude/when-the-wind-rests/src/tools/maze/drive.py').read())
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
+exec(open(_SRC + '/tools/maze/drive.py').read())
 pg=open_('index.html?map=maze_dye&spawn=start&flags=c2_kailu&ch=2&party=xiaoman,ayun&lv=6&shot=1&q=low&fast=1&autoplay=1&pick=0',640,360)
 js(pg,"window.__bt=[]; game.battle=async(t,o)=>{__bt.push(t+(o?.ambush||'')); return {win:true,exp:0,drops:{}}}; window.__toast=[]; const T=game.ui.toast; game.ui.toast=(t,m)=>{__toast.push(t);T(t,m)};0")
 f=lambda k: st(pg)['f'].get(k)

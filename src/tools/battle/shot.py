@@ -1,8 +1,9 @@
 # 截图脚本：python3 tools/battle/shot.py "troop=feng_3&seed=1" 名字 960x540 "步骤;步骤"
 # 步骤：w秒（推进）  s名（截图）  c选择器（点）  k键  x,y（点坐标）  e JS
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 import sys,time
 from playwright.sync_api import sync_playwright
-qs,name,size,steps=sys.argv[1:5]; W,H=map(int,size.split('x')); out='/home/claude/when-the-wind-rests/src/shots/battle/'
+qs,name,size,steps=sys.argv[1:5]; W,H=map(int,size.split('x')); out=_SRC + '/shots/battle/'
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=b.new_page(viewport={'width':W,'height':H},has_touch=H>W,device_scale_factor=1); errs=[]

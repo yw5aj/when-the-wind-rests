@@ -1,14 +1,23 @@
 {
   "name": "when-the-wind-rests",
-  "version": "1.0.0",
-  "description": "",
+  "version": "1.40.0",
+  "description": "等风停 When the Wind Rests：现代大理背景的剧情 RPG",
   "type": "module",
   "private": true,
   "scripts": {
+    "start": "python3 -m http.server 8000 -d site",
+    "lint": "node tools/lint_story.mjs && node tools/check_story.mjs > /dev/null",
+    "build": "bash tools/dist.sh",
     "test": "bash tools/release.sh --check"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "rpg",
+    "threejs",
+    "game",
+    "dali",
+    "chinese"
+  ],
+  "author": "Shawn (yw5aj)",
   "dependencies": {
     "esbuild": "^0.28.2",
     "lxgw-wenkai-webfont": "^1.7.0",
@@ -16,5 +25,12 @@
   },
   "devDependencies": {
     "meshoptimizer": "^1.3.0"
+  },
+  "license": "SEE LICENSE IN ../LICENSE",
+  "homepage": "https://yw5aj.github.io/when-the-wind-rests/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yw5aj/when-the-wind-rests.git",
+    "directory": "src"
   }
 }

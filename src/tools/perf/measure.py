@@ -1,9 +1,10 @@
+import pathlib as _pl; _SRC = next(str(p) for p in _pl.Path(__file__).resolve().parents if (p / 'site').is_dir())   # src/ 目录，放在哪儿都行
 """性能普查。  python3 tools/perf/measure.py [-q low,medium,high] [-m 图名子串] [-o 输出.json] [--leak] [--sweep]
 每个变体：载入 → 真渲一帧（建程序/传贴图）→ 关掉真绘制 → 站在出生点 + 沿地图走一圈取最大值。竖屏 412x915 的比例（小视口）。"""
 import sys, json, argparse, time, subprocess, os
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(__file__)); from variants import V
-A = argparse.ArgumentParser(); A.add_argument('-q', default='low,medium,high'); A.add_argument('-m', default=''); A.add_argument('-o', default='/tmp/perf/measure.json'); A.add_argument('--port', default='8138'); A.add_argument('--sweep', type=int, default=1); A.add_argument('--land', action='store_true'); A.add_argument('--top', type=int, default=0); A.add_argument('--root', default='/home/claude/when-the-wind-rests/src/site'); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument('-q', default='low,medium,high'); A.add_argument('-m', default=''); A.add_argument('-o', default='/tmp/perf/measure.json'); A.add_argument('--port', default='8138'); A.add_argument('--sweep', type=int, default=1); A.add_argument('--land', action='store_true'); A.add_argument('--top', type=int, default=0); A.add_argument('--root', default=_SRC + '/site'); a = A.parse_args()
 LOAD = '''async ([map, spawn, ch, flags, party, sweep, top]) => {
   const g = window.game, e = g.eng, S = g.S, st = await import('./js/state.js')
   st.resetState(); S.ch = ch; S.flags = { ch, ...flags }; for (const p of party) st.join(p); S.map = map
