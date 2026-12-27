@@ -20,6 +20,8 @@
 
 **玩不了？**　要用比较新的 Chrome、Safari 或 Edge。微信里直接打开如果不顺，点右上角「在浏览器打开」。
 
+**卡住了、画面不对、有想法？**　欢迎[写在 Issues 里](https://github.com/yw5aj/when-the-wind-rests/issues/new/choose)，中文英文都行。写清楚手机型号、浏览器、走到哪一段，带张截图最好。要登录 GitHub 账号才能写。
+
 ---
 
 *A story RPG set in present-day Dali, Yunnan. A burnt-out product manager from Shenzhen goes to Dali and ends up delivering four very late letters. Plays in the browser on phone, tablet or desktop, about 3–4 hours. In Chinese only.*
@@ -32,6 +34,6 @@
 - **故事、美术、音乐**：[CC BY-NC-SA 4.0](LICENSE-CONTENT.md)，可以转载和二创，要署名，不能商用
 - 字体和 three.js：见 [THIRD_PARTY.md](THIRD_PARTY.md)
 
-遇到问题或想一起改，看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+想一起改，看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 *Code: MIT. Story, art and music: CC BY-NC-SA 4.0. Issues and pull requests are welcome in Chinese or English.*
