@@ -2,7 +2,7 @@
 vp: d=960x540  p=412x915  l=915x412"""
 import sys, pathlib, time
 from playwright.sync_api import sync_playwright
-OUT = pathlib.Path('/home/claude/apps/when-the-wind-rests/src/shots/coast'); PORT = 8111
+OUT = pathlib.Path('/home/claude/when-the-wind-rests/src/shots/coast'); PORT = 8111
 VP = {'d': (960, 540), 'p': (412, 915), 'l': (915, 412)}
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

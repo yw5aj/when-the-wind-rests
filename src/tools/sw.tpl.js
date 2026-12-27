@@ -1,5 +1,5 @@
 // 断网也能玩：把整套文件存进手机。每个版本自成一套，绝不新旧混用；每个文件核对指纹，正赶上换版时宁可不存。新版存齐、旧网页都关掉以后才换上
-const V = '__V__', FILES = __FILES__, PRE = 'wind-'
+const V = '__V__', FILES = __FILES__, PRE = 'dengfengting-'   // 旧地址 /apps/when-the-wind-rests/ 用的是 wind-，同一个域名，名字要分开
 const tell = async m => { for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })) c.postMessage({ wind: m }) }
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(PRE + V), q = [...FILES]; let n = 0

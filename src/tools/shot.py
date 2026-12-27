@@ -2,7 +2,7 @@
 默认视口三种：竖屏 412x915、横屏手机 915x412、桌面 1280x720。"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
-OUT = pathlib.Path('/home/claude/apps/when-the-wind-rests/src/shots/ui'); OUT.mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path('/home/claude/when-the-wind-rests/src/shots/ui'); OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'http://localhost:8107/'
 VP = {'p': (412, 915), 'l': (915, 412), 'd': (1280, 720)}
 with sync_playwright() as p:

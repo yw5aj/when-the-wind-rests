@@ -1,7 +1,7 @@
 """截图/试玩小工具：python3 tools/maze/shot.py 脚本.py 。脚本里用 open_(url,w,h) / snap(pg,name) / js(pg,code)"""
 import sys, pathlib, time
 from playwright.sync_api import sync_playwright
-OUT = pathlib.Path('/home/claude/apps/when-the-wind-rests/src/shots/maze'); OUT.mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path('/home/claude/when-the-wind-rests/src/shots/maze'); OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'http://localhost:8111/'
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

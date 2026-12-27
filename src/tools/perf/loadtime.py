@@ -3,7 +3,7 @@
 import sys, os, subprocess, time, json
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(__file__)); from variants import V
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/apps/when-the-wind-rests/src/site'; q = sys.argv[2] if len(sys.argv) > 2 else 'medium'
+root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/when-the-wind-rests/src/site'; q = sys.argv[2] if len(sys.argv) > 2 else 'medium'
 src = open(os.path.join(os.path.dirname(__file__), 'measure.py')).read(); LOAD = src.split("LOAD = '''")[1].split("'''")[0]
 # 只留载图那段
 LOAD = LOAD.split("  g.onParty(); await")[0] + "  return { load, log: e.loadLog || {} } }"

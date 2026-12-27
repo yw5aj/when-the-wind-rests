@@ -16,7 +16,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(200); print('time(s)',pg.evaluate('B.view.t.toFixed(0)'),'rounds',pg.evaluate('B.b.round'),'cmds',n); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); continue
         if s=='done': break
         if s=='cmd':
-            if n<9: pg.evaluate('__step(.001,true)'); pg.wait_for_timeout(250); pg.screenshot(path=f'/home/claude/apps/when-the-wind-rests/src/shots/battle/k_{n}.png')
+            if n<9: pg.evaluate('__step(.001,true)'); pg.wait_for_timeout(250); pg.screenshot(path=f'/home/claude/when-the-wind-rests/src/shots/battle/k_{n}.png')
             for k in seqs[n%len(seqs)]:
                 if pg.evaluate('!!B.ui._cmd'): pg.keyboard.press(k); pg.wait_for_timeout(25)
             if pg.evaluate("!!B.ui._cmd"): pg.keyboard.press('Escape'); pg.keyboard.press('Escape'); pg.keyboard.press('3'); pg.wait_for_timeout(20)

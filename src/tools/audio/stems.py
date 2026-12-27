@@ -2,7 +2,7 @@
 import sys,threading,http.server
 from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory='/home/claude/apps/when-the-wind-rests/src/site',**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory='/home/claude/when-the-wind-rests/src/site',**k)
     def log_message(s,*a): pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8116),H); threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:

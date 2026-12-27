@@ -8,7 +8,7 @@ n=8; jobs=[]
 for r in range(0,len(C),n):
   jobs.append(dict(out=f'_r{r}.png',w=1360,h=250,specs=[dict(id=id_,x=(i-3.5)*1.12,yaw=yaw,anim=a,t=t,face=F.get(a,'normal')) for i,(a,t) in enumerate(C[r:r+n])],view=dict(dist=14,fov=6.9,y=.78,pitch=12,ext=6)))
 json.dump(jobs,open('/tmp/_sh.json','w')); subprocess.run('python3 shot.py /tmp/_sh.json | grep -v ReadPix',shell=True)
-O='/home/claude/apps/when-the-wind-rests/src/shots/chars/'; s=Image.new('RGB',(1360,250*len(jobs)))
+O='/home/claude/when-the-wind-rests/src/shots/chars/'; s=Image.new('RGB',(1360,250*len(jobs)))
 for k,j in enumerate(jobs):
   im=Image.open(O+j['out']); d=ImageDraw.Draw(im)
   for i,(a,t) in enumerate(C[k*n:k*n+n]): d.text((i*170+60,236),a,fill=(40,20,20))

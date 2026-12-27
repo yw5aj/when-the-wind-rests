@@ -1,7 +1,7 @@
 # 测试任务书（写测试的人先读）
 目标：把“改了代码以后能不能放心发版”这件事变成自动的。先看基线，再补最可能坏、坏了玩家最疼的地方。不追求数字好看，不写只为刷覆盖率、什么都不断言的测试。
 
-- 源码根：`/home/claude/apps/when-the-wind-rests/src`。先扫 `docs/MAPS.md`、`docs/TECH.md` 里跟你有关的节，再看现成的 `tools/final/mainline.py`、`tools/battle/e2e.py`、`tools/qa/`、`tools/maze/`，能用就搬过来用，别重写。
+- 源码根：`/home/claude/when-the-wind-rests/src`。先扫 `docs/MAPS.md`、`docs/TECH.md` 里跟你有关的节，再看现成的 `tools/final/mainline.py`、`tools/battle/e2e.py`、`tools/qa/`、`tools/maze/`，能用就搬过来用，别重写。
 - 每人只写自己的 `tools/test/<名字>.py`（或 .mjs）和同名前缀的辅助文件。**不改 `site/`**，不改别人的文件，不 git commit/push，不碰上一层成品目录。临时截图、日志放 `/tmp/<名字>/`。
 - 形式：`python3 tools/test/<名字>.py`，自己起静态服务器（用分给你的端口）、自己收尾；每条检查一行 `✓/✗ 说明`；结尾 `通过 N 失败 M`，有失败就 exit 1；整套控制在 4 分钟内。控制台报错、pageerror、4xx 一律算失败（GPU stall、AudioContext 提示除外）。
 - 稳：不靠真实时间。用 `?shot=1&q=low&fast=1` 和 `game.eng.step()/__step` 推进，等条件不等秒数；随机的地方固定种子或断言不变量。连跑 3 遍都要一样。

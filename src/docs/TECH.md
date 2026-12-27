@@ -6,9 +6,9 @@
 - localStorage 必须 try/catch。音频必须在用户点击后启动。
 - importmap（在 html 里）：`{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}`（子目录页面用 ../ 改写）。three r188。用 WebGLRenderer（不用 WebGPU）。
 - 目标机：Pixel 10 Pro XL（竖屏+横屏触屏）、MacBook M3。60fps。质量分档 low/medium/high。draw call 每场景 < 250（合批 merge / InstancedMesh），三角形 < 60 万。
-- 本地起服务：`python3 -m http.server <自己的端口> -d /home/claude/apps/when-the-wind-rests/src/site`。端口：engine 8101, kit 8102, chars 8103, paper 8104, battle 8105, audio 8106, ui 8107, 其它 811x。
+- 本地起服务：`python3 -m http.server <自己的端口> -d /home/claude/when-the-wind-rests/src/site`。端口：engine 8101, kit 8102, chars 8103, paper 8104, battle 8105, audio 8106, ui 8107, 其它 811x。
 - 截图：Playwright（python 或 node 均可），chromium 加参数 `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`。没有 GPU，软渲染很慢：测试页支持 `?shot=1`（停掉循环，暴露 `window.__step(dt)` / `window.__ready`），视口 960x540 左右，只渲染要看的帧。机器只有 2 核且多个 agent 共用：用完立刻关浏览器；不要空转轮询；只关自己启动的进程。
-- 看图一定要真的用 Read 打开 png 看，像挑剔的美术总监一样改，至少迭代 4 轮。截图放 `/home/claude/apps/when-the-wind-rests/src/shots/<你的名字>/`。
+- 看图一定要真的用 Read 打开 png 看，像挑剔的美术总监一样改，至少迭代 4 轮。截图放 `/home/claude/when-the-wind-rests/src/shots/<你的名字>/`。
 - 只写自己目录里的文件。要改别人的东西，在最后报告里写清楚。共享的 `js/state.js` 归 ui agent。
 - 每个模块配一个开发测试页 `site/dev/<name>.html`（发布时会删）。
 - 代码是给以后的人改的：可读、有简短中文注释、不压缩。

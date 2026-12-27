@@ -387,7 +387,7 @@ def goto_until(x,z,cond,sec=25):
     return J(cond)
 def keep(tag):
     """存档码落盘（从 exportCode 读出来，跟玩家点"生成"一样的内容）"""
-    c=J("import('./js/state.js').then(m=>m.exportCode())"); open('/home/claude/apps/when-the-wind-rests/src/docs/qa/final_save.txt','a').write('## %s %s\n%s\n'%(tag,time.strftime('%H:%M'),c))
+    c=J("import('./js/state.js').then(m=>m.exportCode())"); open('/home/claude/when-the-wind-rests/src/docs/qa/final_save.txt','a').write('## %s %s\n%s\n'%(tag,time.strftime('%H:%M'),c))
 def travel(name):
     """邮包地图上点地名，再点"去"。"""
     if st()['layer']!='menu': openbag('地图'); 

@@ -2,8 +2,8 @@
 import sys, json, subprocess, time, os
 from playwright.sync_api import sync_playwright
 jobs = json.load(open(sys.argv[1]) if sys.argv[1] != '-' else sys.stdin)
-srv = subprocess.Popen(['python3','-m','http.server','8103','-d','/home/claude/apps/when-the-wind-rests/src/site'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.6)
-OUT='/home/claude/apps/when-the-wind-rests/src/shots/chars/'
+srv = subprocess.Popen(['python3','-m','http.server','8103','-d','/home/claude/when-the-wind-rests/src/site'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.6)
+OUT='/home/claude/when-the-wind-rests/src/shots/chars/'
 try:
   with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])

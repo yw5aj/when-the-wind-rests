@@ -5,7 +5,7 @@ import sys, os, json, threading, re, http.server, urllib.parse
 import numpy as np
 from scipy import signal
 from playwright.sync_api import sync_playwright
-ROOT='/home/claude/apps/when-the-wind-rests/src/site'; OUT='/tmp/audio_wav'; SHOT='/home/claude/apps/when-the-wind-rests/src/shots/audio'; os.makedirs(OUT,exist_ok=True); os.makedirs(SHOT,exist_ok=True)
+ROOT='/home/claude/when-the-wind-rests/src/site'; OUT='/tmp/audio_wav'; SHOT='/home/claude/when-the-wind-rests/src/shots/audio'; os.makedirs(OUT,exist_ok=True); os.makedirs(SHOT,exist_ok=True)
 WAV={}
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=ROOT,**k)
