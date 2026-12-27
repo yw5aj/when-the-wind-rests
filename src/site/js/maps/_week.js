@@ -8,7 +8,7 @@ const PICS = [
 ]
 /** !call week_montage：换到 !fade out 结束整段戏时自己收掉 */
 export async function weekMontage(g) {
-  const box = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#3a4650,#1a2026);display:flex;align-items:flex-start;justify-content:center;pointer-events:none;padding-top:' + (innerHeight > innerWidth ? '17vh' : 'max(4vh,14px)'); g.ui.root.prepend(box)
+  const box = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#3a4650,#1a2026);display:flex;align-items:flex-start;justify-content:center;pointer-events:none;padding-top:' + (innerHeight > innerWidth ? '17vh' : 'max(4vh,14px)'); g.ui.root.prepend(box); g.ui.cover = box
   box.animate?.([{ opacity: 0 }, { opacity: 1 }], 500)
   let last = null
   const show = i => {

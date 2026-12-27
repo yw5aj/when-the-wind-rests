@@ -113,9 +113,10 @@ export function createWorld(game) {
     }
     const e = pendingEnter; pendingEnter = null
     if (e) { const ops = game.story.scenes.get(e.scene)?.ops.slice(0, 16) || []; ui.hud.show('story'); syncPos(); if (!game.mapDef?.noSave) doSave(); return arrive(e, ops.some(o => o.t === 'cmd' && o.name === 'fade' && o.args[0] === 'in')) }
-    if (ui.isBlack() && !busy) await ui.fade('in', 0.5)
+    if (game.leaving) ui.hud.hide('title')
+    else if (ui.isBlack() && !busy) await ui.fade('in', 0.5)
     ui.hud.show('story'); ui.hud.refresh(); ui.hud.party()
-    if (wantSave && game.mode === 'explore') ui.savedMark(doSave())
+    if (wantSave && game.mode === 'explore') { const r = doSave(); if (!game.leaving) ui.savedMark(r) }
     else if (!busy) quietSave()   // 看完一段戏就悄悄存一下：手机切走再回来，不用从进图那场重看
     if (!busy) { lock(false); eng.cam?.release?.(1) }            // 演出里推过去的镜头一律还给主角（没推过就什么也不做）
   }

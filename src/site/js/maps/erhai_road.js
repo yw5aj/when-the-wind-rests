@@ -81,11 +81,14 @@ ride_ready: g => { g.eng.player.teleport(X0 - 2.1, Z0 + 1.7, 'e'); trike.x = X0;
     },
     photo: async (g, k) => { if (k !== 'fixed') photo.flash(g); await photo.show(g, k === 'fixed') },
     photo_off: () => photo.hide(),
-    /** 尾声：车慢慢滑过来，停一下 */
-    leave_roll: async g => {
+    /** 尾声：人先上车、镜头先摆好（黑场里叫），亮起来就是这一幕 */
+    leave_place: async g => {
       const { eng } = g, T = stagecraft(g), x = g.stage.find('xiaoman') || eng.addNpc({ id: 'xiaoman', char: 'xiaoman', x: X1, z: 0, talk: false }); trike.empty(); trike.x = X1 - 17; trike.d = -.9; trike.board(x, 'driver'); trike.board(eng.player, 'near'); eng.followers.list.forEach(f => { if (f !== x) { f.visible = false; f.free = true } })
-      const tg = { position: { x: 0, y: .3, z: 0 } }; g._leaveTg = tg; const aim = () => { tg.position.x = trike.x + 1.6; tg.position.z = -1.2 }; aim(); eng.cam.setBounds(null); eng.cam.follow(tg, true); g._leaveAim = aim
-      const x0 = trike.x; T.tween(7.5, k => { const q = x0 + 17 * k; trike.car.userData.roll(q - trike.x); trike.x = q; trike.sync(0); aim() }, t => 1 - (1 - t) ** 2.2); await T.wait(2.4)
+      const tg = { position: { x: 0, y: .3, z: 0 } }; g._leaveTg = tg; const aim = () => { tg.position.x = trike.x + 1.6; tg.position.z = -1.2 }; aim(); eng.cam.setBounds(null); eng.cam.follow(tg, true); eng.cam.snap?.(); g._leaveAim = aim; trike.sync(0); await Promise.race([x.char?.ready, T.wait(4)])
+    },
+    /** 车慢慢滑过来，停一下 */
+    leave_roll: async g => {
+      const T = stagecraft(g), aim = g._leaveAim, x0 = trike.x; T.tween(7.5, k => { const q = x0 + 17 * k; trike.car.userData.roll(q - trike.x); trike.x = q; trike.sync(0); aim() }, t => 1 - (1 - t) ** 2.2); await T.wait(2.4)
     },
     leave_close: (g, k) => { const T = stagecraft(g), t = +k || 1; T.cam({ x: trike.x + .15, y: .75, z: .1 }, { dist: fitDist(g.eng, t > 1 ? 2.3 : 3.1, t > 1 ? 4.4 : 5.6), pitch: 21, time: 3 }) }, leave_wide: g => g.eng.cam.release(2.5),
     leave_ducks: g => { ducks.forEach((m, i) => { m.visible = true; m.userData.dx = 0; m.userData.x0 = X1 + 4 - i * .62 - (i === 6 ? .5 : i === 7 ? .7 : 0) }) },

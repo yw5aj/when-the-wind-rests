@@ -37,16 +37,21 @@ export function createUI(root, opts = {}) {
   const thaw = s => { const e = still; if (!e) return; still = null; if (s > .02) { e.style.transition = `opacity ${s}s linear`; e.style.opacity = 0; setTimeout(() => e.remove(), s * 1000 + 60) } else e.remove() }
   /** 直接切：把这一帧定住（极慢地推近），后头换地图、摆人，!fade in 时叠化过去。不黑场 */
   ui.cut = () => {
+    if (ui.cover?.isConnected && !opts.fast && !ui.isBlack()) { thaw(0); still = h('div.cutstill'); root.insertBefore(still, fader); return }   // 画面正被一张画盖着：让画留着，别把底下那张 3D 图翻出来
     const e = ui.game?.eng, c = e?.renderer?.domElement; if (opts.fast || !c || ui.isBlack()) return
-    try { e.render() } catch { return } const k = Math.min(1, 1100 / Math.max(c.width, c.height)), v = document.createElement('canvas'); v.width = c.width * k | 0; v.height = c.height * k | 0; v.getContext('2d').drawImage(c, 0, 0, v.width, v.height); v.className = 'cutstill'; root.insertBefore(v, fader); still = v; void v.offsetWidth; v.style.transform = 'scale(1.035)'
+    try { e.render() } catch { return } const k = Math.min(1, 1100 / Math.max(c.width, c.height)), v = document.createElement('canvas'); v.width = c.width * k | 0; v.height = c.height * k | 0; v.getContext('2d').drawImage(c, 0, 0, v.width, v.height); v.className = 'cutstill'; thaw(0); root.insertBefore(v, fader); still = v; void v.offsetWidth; v.style.transform = 'scale(1.035)'
   }
-  ui.fade = (dir, s = .6) => {
+  let turn = 0, opening = false                                  // opening：说好要揭了，正在等画面
+  /** 等人都到齐（最多 1.5 秒），新镜头、新站位真的画出来两帧（最多 0.5 秒）：不然刚揭开那一下还是旧画面 */
+  const drawn = async () => { const E = ui.game?.eng, c = E?.clock; if (c?.frame == null || opts.shot || document.hidden) return; await Promise.race([Promise.all([...E.npcs?.values?.() || []].map(n => n.char?.ready)).catch(() => {}), wait(1500)]); const f = c.frame, t0 = performance.now(); while (c.frame < f + 2 && performance.now() - t0 < 500) await wait(8) }
+  ui.fade = async (dir, s = .6) => {
     if (opts.fast) s = 0
+    const me = ++turn; opening = false; if (dir === 'in' && s > .02 && ui.isBlack()) { opening = true; await drawn(); if (me !== turn) return; opening = false }
     if (still) { if (dir === 'in') { thaw(s); fader.style.transition = 'none'; fader.style.opacity = 0; return wait(s * 1000) } setTimeout(() => thaw(0), s * 1000) }
     fader.style.transition = `opacity ${s}s linear`; void fader.offsetWidth; fader.style.opacity = dir === 'out' ? 1 : 0
     return wait(s * 1000)
   }
-  ui.isBlack = () => !!still || fader.style.opacity === '1'
+  ui.isBlack = () => !opening && (!!still || fader.style.opacity === '1')
   ui.isStill = () => !!still
 
   // ---------- 飘条 ----------

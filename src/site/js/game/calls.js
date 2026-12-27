@@ -9,7 +9,7 @@ export default function (game) {
   C('zhouyi_postbag', g => { g.setOutfit('postbag'); g.ui.snd('confirm') })
   C('redlight_map_open', redlightOpen); C('redlight_map_close', redlightClose)
   C('env_show', envShow); C('env_hide', envHide); C('p0_card', p0Card)
-  C('to_title', g => { const go = () => { if (g.story.running || g.story.ending) return void setTimeout(go, 60); if (!g.opts.fast && !g.opts.autoplay) g.toTitle(false) }; setTimeout(go, 60) })          // 全剧终：回到标题。再点"继续"，就在铺子门口，随便走
+  C('to_title', g => { if (!g.opts.fast && !g.opts.autoplay) g.leaving = true   /* 直接黑着回标题，别再亮出底下那张图 */; const go = () => { if (g.story.running || g.story.ending) return void setTimeout(go, 60); if (!g.opts.fast && !g.opts.autoplay) g.toTitle(false) }; setTimeout(go, 60) })          // 全剧终：回到标题。再点"继续"，就在铺子门口，随便走
   C('credits', credits); C('mail', async g => (await import('../ui/mini/mail.js')).default(g))
 }
 
@@ -80,5 +80,5 @@ async function credits(g) {
   while (!over && y > end() && !(ui.opts.fast && ui.opts.autoplay)) { await new Promise(requestAnimationFrame); const n = performance.now(), dt = Math.min(50, n - last); last = n; y -= dt * .042 * sp; roll.style.transform = `translateY(${y.toFixed(1)}px)` }
   if (!over) await g.hold(3.5)
   if (g.ui.isBlack && !g.ui.isBlack()) await g.ui.fade('out', .1)
-  pop(); el.classList.add('bye'); await wait(ui.opts.fast ? 0 : 600); el.remove(); wall?.remove()
+  pop(); el.classList.add('bye'); wall?.classList.add('bye'); await wait(ui.opts.fast ? 0 : 600); el.remove(); wall?.remove()
 }

@@ -47,7 +47,7 @@ export default {
 
   calls: {
     /** 回到工位：人站在桌子里侧，脸朝我们 */
-    back_place: g => { const p = g.eng.player; p.teleport(SEAT.x, -3.72, 's'); shot(g, { x: -.9, y: .45, z: -3.1 }, 2.6, 4.8, 22, .01); shot(g, { x: -.9, y: .5, z: -3.2 }, 2.1, 4.2, 21, 6) },
+    back_place: g => { const p = g.eng.player; p.teleport(SEAT.x, -3.72, 's'); stagecraft(g).cut({ x: -.9, y: .45, z: -3.1 }, { dist: fitDist(g.eng, 2.6, 4.8), pitch: 22 }); shot(g, { x: -.9, y: .5, z: -3.2 }, 2.1, 4.2, 21, 6) },
     back_free: g => { const a = hold(g, 'xiaolin'); a.char.face('normal'); a.unhold?.(); g.eng.player.unhold?.(); g.eng.cam.release(1.4) },
     async wipe_board(g) { // 玩家自己擦
       const T = stagecraft(g), p = g.eng.player; if (!T.fast) { await Promise.race([p.moveTo(-4.35, .3, { direct: true, speed: 1.8 }), T.wait(1.2)]); p.stop(); p.face('n'); shot(g, { x: -4.5, y: .8, z: -.5 }, 2.4, 4.4, 15, 1.1); g.audio.sfx('pour', { vol: .3 }); await T.wait(1) } await (await import('../ui/mini/wipe.js')).default(g, { draw: M.wbDraw, after: M.wbDraw(2) }); M.wiped = 1; M.wipe?.(); setFlag('c5_wiped', 1)

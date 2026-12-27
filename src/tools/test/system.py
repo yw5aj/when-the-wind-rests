@@ -346,7 +346,7 @@ def t_move(b):
 # ---------- 4 加载 ----------
 NET = ('ERR_FAILED','[net] 取不到','Failed to load resource','Failed to fetch')
 def t_load(b):
-    c = context(b, 320, 520); g = page(c); g.goto(DIST+'?q=low'); g.wait_for_selector('.tap'); ok(not g.locator('#boot').count() or g.evaluate("document.querySelector('#boot').style.opacity==='0'"), '打包版：标题出来，加载条收起'); g.locator('.titl').click(position={'x': 40, 'y': 300}); btn(g, '开始', '.tmenu').click()
+    c = context(b, 320, 520); g = page(c); g.goto(DIST+'?q=low'); g.wait_for_selector('.tap'); ok(g.evaluate("(b=>!b||b.style.opacity==='0')(document.querySelector('#boot'))"), '打包版：标题出来，加载条收起'); g.locator('.titl').click(position={'x': 40, 'y': 300}); btn(g, '开始', '.tmenu').click()
     g.wait_for_function("game.S.map==='office'&&game.story.running&&!game.eng._loading"); g.wait_for_function("document.querySelector('.dlg.open')?.innerText.trim().length>2||document.querySelector('.card,.chap')"); ok(True, '打包版：点“开始”进办公室，开场戏演起来'); ok(g.evaluate("JSON.parse(localStorage['dengfengting.save.auto']).map") == 'office', '打包版：自动存档写下了'); g.screenshot(path=str(OUT/'dist_new.png')); g.close()
     # 第一次失败会重试
     c.close(); c = context(b, init=NOGL)
@@ -381,7 +381,12 @@ def t_future(b):
     g.locator('.fulet textarea').fill('今天在码头坐了一下午。\n风停了。'); g.locator('.fulet input').fill('小周'); btn(g, '封 上', '.fut').click(); g.wait_for_selector('.fut .ev'); g.mouse.move(200, 450); g.mouse.down(); g.wait_for_function("document.querySelector('.fut .hint').textContent.includes('盖火漆')"); g.mouse.up(); g.wait_for_timeout(300); g.mouse.click(200, 450); g.wait_for_function("document.querySelector('.fut .hint').textContent.includes('邮戳')"); g.wait_for_timeout(300); g.mouse.click(200, 450); btn(g, '好', '.fut .hint').click(); g.wait_for_function('__r'); install(g)
     f = g.evaluate("[game.S.future,JSON.parse(localStorage['dengfengting.future']),ST.peek('auto').future]"); days = (f[0]['openAt']-f[0]['date'])/864e5; ok(f[0] == f[1] == f[2] and '码头' in f[0]['text'] and f[0]['name'] == '小周' and 364.9 < days < 366.1, '按住滴蜡、盖漆、盖戳：信进了存档，也单独存了一份，一年后拆', f); code = g.evaluate('ST.exportCode()'); close(g, 'future')
     def at(d, cc=c): g = page(cc); g.goto(BASE+'/site/css/base.css'); g.evaluate("d=>{localStorage.__shift=d*864e5}", d); title(g, q=STUB); return g
-    g = at(1); t = g.locator('.titl .post').inner_text(); ok('还要走' in t and re.search(r'36[34567] 天', t), '第二天看标题：信在路上，还要走多少天', t); g.locator('.titl .post').click(); ok(toast(g, '才能拆') and not g.locator('.card.ltr').count(), '没到日子点它，只说哪天能拆'); g.close()
+    g = at(1); t = g.locator('.titl .post').inner_text(); ok('还要走' in t and re.search(r'36[34567] 天', t), '第二天看标题：信在路上，还要走多少天', t); g.locator('.titl .post').click(); ok(toast(g, '才能拆') and not g.locator('.card.ltr').count(), '没到日子点它，只说哪天能拆')
+    bad = []
+    for w, hh in ((448, 998), (448, 860), (412, 700), (390, 664), (360, 640), (360, 560)):
+        g.set_viewport_size(dict(width=w, height=hh)); g.wait_for_timeout(150); r = g.evaluate("['.titl .post','.tmenu'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})")
+        if r[0][3] > r[1][1] or r[0][0] < 0: bad.append((w, hh, r))
+    ok(not bad, '各种竖屏：路上那封信不压着「继续」，也不出屏幕', bad); g.close()
     g = at(367); t = g.locator('.titl .post.due').inner_text(); ok('有你一封信' in t, '日期拨到一年后：标题出现“有你一封信”', t); g.locator('.titl .post').click(); g.wait_for_selector('.card.ltr .env'); g.locator('.card.ltr').click(position={'x': 30, 'y': 30}); g.wait_for_timeout(350); g.locator('.card.ltr').click(position={'x': 30, 'y': 30}) if not g.locator('.lp').count() else None; g.wait_for_selector('.ltr .lp.done'); t = g.locator('.ltr .lp').inner_text().replace('\n', ''); ok('今天在码头坐了一下午' in t and '小周' in t, '拆开是自己写的那几句', t[:80]); btn(g, '收 好', '.ltr').click(); g.wait_for_function("JSON.parse(localStorage['dengfengting.future']).opened===true"); ok(g.locator('.tmenu').count() == 1, '收好信回到标题'); g.close()
     c.close(); c = context(b, init=SHIFT); g = at(367, c); btn(g, '读取', '.tmenu').click(); g.wait_for_selector('.code textarea'); g.locator('.code textarea').fill(code); btn(g, '读这份码').click(); free(g, 'shop'); g.close(); g = at(367, c); ok(g.locator('.titl .post.due').count() == 1, '换台设备贴存档码，一年后的信也在'); g.close(); c.close()
 

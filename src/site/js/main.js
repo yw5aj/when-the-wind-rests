@@ -140,7 +140,7 @@ function onSettings() {
 
 // ---------- 标题 / 新游戏 / 读档 ----------
 async function toTitle(first) {
-  const { ui, eng } = game; game.mode = 'title'; game.world.lock(true); ui.hud.hide('title')
+  const { ui, eng } = game; game.mode = 'title'; game.leaving = false; game.world.lock(true); ui.hud.hide('title')
   if (!first) await ui.fade('out', .6)
   game.audio.ambience([]); game.audio.setMuffle(0, .5)
   let live = false

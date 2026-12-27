@@ -682,6 +682,7 @@ export default String.raw`
 @scene ch5_sitting
 !weather none 0 0
 !tod noon 0
+!call sit_light
 !wind 0.3 0 0.2 0
 !amb lake
 !move zhouyi -3 -17.6 tp
@@ -724,6 +725,7 @@ export default String.raw`
 !tod dawn 0
 !wind 0.6 0 0.4 0
 !music ride_soft
+!call leave_place
 !fade in 0.5
 !where 洱海边　礼拜四 清早　去机场
 !call leave_roll

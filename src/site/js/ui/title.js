@@ -37,10 +37,10 @@ export function createTitle(root, ui) {
     const f = futureLetter() || S.future
     if (!f?.text) { // 通关了、还没写过：想写的人自己点进去，阿奶在柜台后面等着
       const slot = latestSlot(); if (!slot || !peek(slot)?.flags?.c5_done) return
-      const w = h('button.post.nav.write', { onclick: () => { ui.snd('stamp'); go({ act: 'letter', slot }) } }, h('div.ev'), '给一年后的自己写封信'); el.append(w); return
+      const w = h('button.post.nav.write', { onclick: () => { ui.snd('stamp'); go({ act: 'letter', slot }) } }, h('div.ev'), '给一年后的', innerHeight > innerWidth ? h('br') : null, '自己写封信'); el.append(w); return
     }
     const due = Date.now() >= f.openAt, days = Math.ceil((f.openAt - Date.now()) / 864e5)
-    const p = h('div.post' + (due ? '.due' : ''), { role: 'button' }, h('div.ev', waxSeal(38, '信')), due ? '有你一封信' : `有一封信在路上，还要走 ${days} 天`)
+    const p = h('div.post' + (due ? '.due' : ''), { role: 'button' }, h('div.ev', waxSeal(38, '信')), due ? '有你一封信' : [`有一封信在路上`, innerHeight > innerWidth ? h('br') : '，', `还要走 ${days} 天`])
     p.onclick = async () => { if (!due) return ui.toast(`${fmtDate(f.openAt)} 才能拆。快了，快了`); await ui.readFuture(f) }
     if (due) p.classList.add('nav'), p.setAttribute('tabindex', 0)
     el.append(p)

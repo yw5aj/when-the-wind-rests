@@ -44,7 +44,7 @@ export default async function mail(g) {
   const vw = innerWidth, vh = innerHeight, w = Math.min(vw * .92, 580, vh * 1.12), r = rng(9)
   const pile = h('div.pile'), hint = h('div.hint', '轻点，下一张'), el = h('div.mini.endmail', pile, hint); let onTap = null
   const pop = ui.layer('mini', { key: k => { if (k === 'ok' || k === 'back') onTap?.() } }); el.addEventListener('click', () => onTap?.())
-  ui.hud.hide('mail'); ui.root.append(el); await ui.fade('in', fast ? 0 : .35)
+  ui.hud.hide('mail'); ui.root.append(el); if (!fast) await wait(420); await ui.fade('in', 0)   /* 先盖严了再揭，底下的铺子不露出来 */
   /** 等人点一下；min 毫秒内不认，max 毫秒后自己走 */
   const tap = (min, max) => new Promise(res => { const born = performance.now(); let to = 0; const nag = setTimeout(() => hint.classList.remove('off'), 6000), end = () => { onTap = null; clearInterval(iv); clearTimeout(to); clearTimeout(nag); hint.classList.add('off'); res() }, iv = setInterval(() => { if (ff.on && performance.now() - born > 320) end() }, 60); onTap = () => { if (fast || performance.now() - born >= min) end() }; if (auto) to = setTimeout(end, fast ? 5 : 1200); else if (max) to = setTimeout(end, max) })
   const put = (c, from, tilt, dx = 0, dy = 0) => { const e = h('div.pc', c), t = `translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${tilt}deg)`; e.style.transform = t; pile.append(e); if (!fast && !still) e.animate([{ transform: `translate(-50%,-50%) translate(${from * vw * .7}px,${vh * .12}px) rotate(${tilt + from * 14}deg)`, opacity: 0 }, { transform: t, opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)' }); while (pile.children.length > 7) pile.firstChild.remove(); return e }
@@ -60,7 +60,7 @@ export default async function mail(g) {
 
   // 四、墙
   const wall = buildWall(ui, cards, w, vw, vh); g._wall = wall.el; el.after(wall.el); const tag = h('div.where', '大理　有信慢递'); wall.el.append(tag)
-  ui.snd('stamp', { vol: .5 }); if (!fast) { wall.el.animate([{ opacity: 0 }, { opacity: 1 }], 900); await wait(950) } el.remove()
+  ui.snd('stamp', { vol: .5 }); if (!fast) { await wait(400); el.style.transition = 'opacity .7s'; el.style.opacity = 0; await wait(720) } el.remove()
   let go = null; onTap = () => go?.(); wall.el.addEventListener('click', () => onTap?.())
   if (!fast) await wait(700)
   const ink = wall.under; for (const ch of under) { ink.append(h('span', ch)); if (!fast) { if (!/[，。]/.test(ch)) ui.snd('pen', { vol: .35 }); await wait(/[，。]/.test(ch) ? 330 : 120) } }
